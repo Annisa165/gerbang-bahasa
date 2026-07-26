@@ -14,9 +14,14 @@
     <span class="gate-tag">Terminal Bahasa</span>
     <h1>GERBANG<span>BAHASA</span></h1>
   </div>
-  <div class="header-clock">
-    <span id="headerDay">—</span>
-    <b id="headerClock">--:--</b>
+  <div class="header-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap">
+      <span id="themeIcon">🌙</span>
+    </button>
+    <div class="header-clock">
+      <span id="headerDay">—</span>
+      <b id="headerClock">--:--</b>
+    </div>
   </div>
 </header>
 
@@ -37,22 +42,29 @@
     </div>
 
     <p class="section-label">1. Pilih Gerbang Keberangkatan</p>
-    <div class="gate-grid">
+    <div class="gate-grid gate-grid-3">
       <button class="gate-card" data-gate="toefl">
-        <span class="gate-code">GATE A — EN</span>
-        <h3>TOEFL</h3>
-        <p>Structure, Vocabulary, Reading &amp; simulasi Listening (pakai suara browser). Cocok untuk persiapan studi/kerja berbahasa Inggris.</p>
+        <span class="gate-code">GATE A — EN · ITP</span>
+        <h3>TOEFL ITP</h3>
+        <p>Listening, Structure &amp; Written Expression (termasuk cari-kesalahan ala tes asli), dan Reading. Format paling umum untuk syarat kampus/CPNS.</p>
         <span class="gate-script">Aa</span>
       </button>
       <button class="gate-card" data-gate="toafl">
         <span class="gate-code">GATE B — AR</span>
         <h3>TOAFL</h3>
-        <p>Mufradat (kosakata), Nahwu-Sharf (tata bahasa), dan Qira'ah (bacaan) bahasa Arab. Cocok untuk persiapan studi di Timur Tengah.</p>
+        <p>Istima' (menyimak), Qawaid/Tarkib (tata bahasa), dan Qira'ah (bacaan, termasuk kosakata dalam konteks) — 3 bagian sesuai format asli.</p>
         <span class="gate-script">أ</span>
+      </button>
+      <button class="gate-card" data-gate="toefl_ibt">
+        <span class="gate-code">GATE C — EN · iBT</span>
+        <h3>TOEFL iBT</h3>
+        <p>Sesi latihan singkat 4 skill: Reading &amp; Listening panjang ala akademik, plus Speaking &amp; Writing (latihan mandiri dengan timer + checklist, tanpa penilaian otomatis).</p>
+        <span class="gate-script">🎓</span>
       </button>
     </div>
 
     <p class="section-label">2. Pilih Kelas Penerbangan (Tingkat Kesulitan)</p>
+    <p class="sub" style="margin:-8px 0 12px;color:var(--slate);font-size:12.5px;">Untuk Gate C (TOEFL iBT), sesi latihan tetap ~18 tugas mencakup 4 skill; pilihan di bawah hanya memengaruhi waktu & nyawa pada bagian pilihan ganda.</p>
     <div class="diff-grid">
       <button class="diff-card" data-diff="easy">
         <b>Ekonomi — Santai</b>
@@ -107,6 +119,18 @@
       <div class="transcript-box" id="transcriptBox"></div>
       <p class="q-text" id="qText">Pertanyaan akan tampil di sini.</p>
       <div class="options" id="optsWrap"></div>
+
+      <div class="open-task" id="openTask" style="display:none;">
+        <p class="q-text" id="openPrompt"></p>
+        <div class="open-timer-label" id="openTimerLabel"></div>
+        <textarea class="open-textarea" id="openTextarea" rows="6" placeholder="Tulis di sini..."></textarea>
+        <div class="open-wordcount" id="openWordCount"></div>
+        <div class="open-checklist" id="openChecklist" style="display:none;"></div>
+        <div class="next-row">
+          <button class="btn btn-primary" id="openActionBtn">Mulai</button>
+        </div>
+      </div>
+
       <div class="feedback" id="feedback"></div>
       <div class="next-row">
         <button class="btn btn-primary" id="nextBtn" style="display:none;">Lanjut ✈️</button>
