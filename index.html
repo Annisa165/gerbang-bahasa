@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerbang Bahasa — Latihan TOEFL & TOAFL</title>
+<meta name="description" content="Game latihan TOEFL dan TOAFL bertema papan keberangkatan bandara: nyawa, combo, dan boarding pass skor.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="gate-tag">Terminal Bahasa</span>
+    <h1>GERBANG<span>BAHASA</span></h1>
+  </div>
+  <div class="header-clock">
+    <span id="headerDay">—</span>
+    <b id="headerClock">--:--</b>
+  </div>
+</header>
+
+<nav class="nav-bar wrap" id="mainNav">
+  <button class="nav-btn active" data-nav="screen-home">Beranda</button>
+  <button class="nav-btn" data-nav="screen-learn">Belajar</button>
+  <button class="nav-btn" data-nav="screen-stats">Statistik</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- HOME SCREEN -->
+  <section id="screen-home" class="screen active">
+    <div class="home-intro">
+      <span class="eyebrow">Papan Keberangkatan</span>
+      <h2>Pilih gerbangmu, cetak boarding pass, dan terbang lewati setiap soal.</h2>
+      <p>Latihan TOEFL (bahasa Inggris) dan TOAFL (bahasa Arab) dalam format permainan: ada nyawa, combo streak, dan waktu terbatas di tiap soal. Skor akhirmu akan "dicap" seperti stempel paspor.</p>
+    </div>
+
+    <p class="section-label">1. Pilih Gerbang Keberangkatan</p>
+    <div class="gate-grid">
+      <button class="gate-card" data-gate="toefl">
+        <span class="gate-code">GATE A — EN</span>
+        <h3>TOEFL</h3>
+        <p>Structure, Vocabulary, Reading &amp; simulasi Listening (pakai suara browser). Cocok untuk persiapan studi/kerja berbahasa Inggris.</p>
+        <span class="gate-script">Aa</span>
+      </button>
+      <button class="gate-card" data-gate="toafl">
+        <span class="gate-code">GATE B — AR</span>
+        <h3>TOAFL</h3>
+        <p>Mufradat (kosakata), Nahwu-Sharf (tata bahasa), dan Qira'ah (bacaan) bahasa Arab. Cocok untuk persiapan studi di Timur Tengah.</p>
+        <span class="gate-script">أ</span>
+      </button>
+    </div>
+
+    <p class="section-label">2. Pilih Kelas Penerbangan (Tingkat Kesulitan)</p>
+    <div class="diff-grid">
+      <button class="diff-card" data-diff="easy">
+        <b>Ekonomi — Santai</b>
+        <span>15 soal · 30 detik/soal · 3 nyawa</span>
+      </button>
+      <button class="diff-card" data-diff="standard">
+        <b>Bisnis — Standar</b>
+        <span>20 soal · 20 detik/soal · 3 nyawa</span>
+      </button>
+      <button class="diff-card" data-diff="hard">
+        <b>First Class — Master</b>
+        <span>25 soal · 15 detik/soal · 2 nyawa</span>
+      </button>
+    </div>
+
+    <div class="name-field">
+      <label for="playerNameInput">Nama penumpang (opsional, muncul di hasil akhir)</label>
+      <input type="text" id="playerNameInput" placeholder="mis. Dinda" maxlength="24">
+    </div>
+
+    <button class="btn btn-primary" id="startBtn" disabled>Cetak Boarding Pass & Mulai</button>
+    <div id="bestStrip" class="best-strip"></div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="screen-game" class="screen">
+    <div class="game-top">
+      <div>
+        <span class="section-label" id="gameGateLabel" style="margin:0;">GATE · TEST</span>
+      </div>
+      <div class="game-meta">
+        <span id="qIndex">Soal 1/20</span>
+        <span id="qScore">Skor <b>0</b></span>
+        <span id="qHearts" class="hearts">♥♥♥</span>
+        <span id="qStreak" class="streak-tag"></span>
+      </div>
+    </div>
+
+    <div class="flight-path">
+      <span class="flight-plane" id="planeIcon">✈️</span>
+      <span class="flight-end">🏁</span>
+    </div>
+
+    <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+
+    <div class="q-card">
+      <span class="q-tag" id="qTag">Kategori</span>
+      <div class="q-passage" id="qPassage" style="display:none;"></div>
+      <div class="error-sentence" id="qErrorSentence" style="display:none;"></div>
+      <button class="listen-btn" id="listenBtn" style="display:none;">🔊 Putar Audio</button>
+      <button class="transcript-toggle" id="transcriptToggle" style="display:none;">Tampilkan teks</button>
+      <div class="transcript-box" id="transcriptBox"></div>
+      <p class="q-text" id="qText">Pertanyaan akan tampil di sini.</p>
+      <div class="options" id="optsWrap"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="next-row">
+        <button class="btn btn-primary" id="nextBtn" style="display:none;">Lanjut ✈️</button>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <button class="btn btn-ghost" id="quitBtn">Batalkan Penerbangan</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screen-result" class="screen">
+    <div class="result-top">
+      <span class="eyebrow" id="resultGate">GATE · TEST</span>
+      <h2 id="resultName">Perjalanan selesai!</h2>
+      <div class="stamp" id="stamp"></div>
+    </div>
+
+    <div class="split-score" id="splitScore"></div>
+    <p class="score-label" id="scoreLabelText">0% jawaban benar</p>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="n" id="statCorrect">0/0</div><div class="l">Jawaban Benar</div></div>
+      <div class="stat-box"><div class="n" id="statStreak">0</div><div class="l">Combo Terbaik</div></div>
+      <div class="stat-box"><div class="n" id="statLives">0</div><div class="l">Nyawa Tersisa</div></div>
+    </div>
+
+    <div class="record-wrap" id="recordWrap"></div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="playAgainBtn">Main Lagi</button>
+      <button class="btn btn-ghost" id="reviewBtn">Lihat Ulasan Soal</button>
+      <button class="btn btn-ghost" id="changeGateBtn">Ganti Gerbang</button>
+    </div>
+  </section>
+
+  <!-- REVIEW SCREEN -->
+  <section id="screen-review" class="screen">
+    <p class="section-label">Ulasan Soal yang Terlewat</p>
+    <div class="review-list" id="reviewList"></div>
+    <button class="btn btn-ghost" id="backFromReviewBtn">Kembali ke Hasil</button>
+  </section>
+
+  <!-- LEARN SCREEN -->
+  <section id="screen-learn" class="screen">
+    <div class="home-intro">
+      <span class="eyebrow">Ruang Belajar</span>
+      <h2>Hafalkan kosakata, pahami tata bahasa, dan latih ejaan sebelum terbang.</h2>
+      <p>Pilih gerbang bahasa lalu pilih cara belajar yang kamu mau.</p>
+    </div>
+
+    <div class="learn-toggle-row">
+      <div class="diff-grid" style="grid-template-columns:1fr 1fr; margin-bottom:0;">
+        <button class="diff-card selected" data-learn-gate="toefl"><b>Gate A — TOEFL</b><span>Kosakata & tata bahasa Inggris</span></button>
+        <button class="diff-card" data-learn-gate="toafl"><b>Gate B — TOAFL</b><span>Kosakata & tata bahasa Arab</span></button>
+      </div>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="flash">🗂️ Flashcard Kosakata</button>
+      <button class="tab-btn" data-tab="notes">📘 Catatan Tata Bahasa</button>
+      <button class="tab-btn" data-tab="spell">⌨️ Latihan Ejaan</button>
+    </div>
+
+    <!-- Flashcards -->
+    <div class="tab-panel active" id="panel-flash">
+      <p class="flash-progress" id="flashProgress">0/0 dihafal</p>
+      <div class="flashcard" id="flashcard">
+        <span class="fc-hint">Ketuk untuk lihat arti</span>
+        <span class="fc-word" id="fcWord">—</span>
+        <span class="fc-meaning" id="fcMeaning">—</span>
+      </div>
+      <div class="flash-actions">
+        <button class="btn btn-ghost unknown" id="fcUnknownBtn">😕 Perlu Diulang</button>
+        <button class="btn btn-ghost known" id="fcKnownBtn">✅ Sudah Hafal</button>
+        <button class="btn btn-ghost" id="fcResetBtn">Ulangi Semua</button>
+      </div>
+    </div>
+
+    <!-- Grammar notes -->
+    <div class="tab-panel" id="panel-notes">
+      <div class="notes-list" id="notesList"></div>
+    </div>
+
+    <!-- Spelling practice -->
+    <div class="tab-panel" id="panel-spell">
+      <div class="spell-card">
+        <p class="flash-progress" id="spellProgress" style="margin-bottom:20px;">Soal 1</p>
+        <p class="spell-meaning" id="spellMeaning">—</p>
+        <input type="text" class="spell-input" id="spellInput" placeholder="Ketik kata yang tepat..." autocomplete="off">
+        <p class="spell-feedback" id="spellFeedback"></p>
+        <button class="btn btn-primary" id="spellCheckBtn">Periksa</button>
+        <button class="btn btn-ghost" id="spellNextBtn" style="display:none;">Soal Berikutnya</button>
+        <p class="spell-stats" id="spellStats">Benar: 0 · Salah: 0</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SCREEN -->
+  <section id="screen-stats" class="screen">
+    <div class="home-intro">
+      <span class="eyebrow">Papan Kinerja</span>
+      <h2>Lihat perkembangan latihanmu dari waktu ke waktu.</h2>
+      <p>Statistik dihitung dari seluruh riwayat permainan yang tersimpan di perangkatmu.</p>
+    </div>
+
+    <div id="statsEmpty" class="empty-state" style="display:none;">
+      Belum ada riwayat permainan. Yuk mulai latihan pertamamu dari menu Beranda!
+    </div>
+
+    <div id="statsContent">
+      <div class="stats-summary">
+        <div class="stat-box"><div class="n" id="statTotalGames">0</div><div class="l">Total Main</div></div>
+        <div class="stat-box"><div class="n" id="statAvgScore">0</div><div class="l">Rata-rata Skor</div></div>
+        <div class="stat-box"><div class="n" id="statBestScore">0</div><div class="l">Skor Tertinggi</div></div>
+        <div class="stat-box"><div class="n" id="statAccuracy">0%</div><div class="l">Akurasi Keseluruhan</div></div>
+      </div>
+
+      <div id="weakCallout"></div>
+
+      <div class="chart-block">
+        <h4>Tren Akurasi (Permainan Terakhir)</h4>
+        <p class="sub">Persentase jawaban benar per sesi, dari yang terlama ke terbaru.</p>
+        <svg class="trend-svg" id="trendChart" viewBox="0 0 600 140" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="chart-block">
+        <h4>Akurasi per Kategori</h4>
+        <p class="sub">Gabungan seluruh gerbang dan tingkat kesulitan.</p>
+        <div id="categoryBars"></div>
+      </div>
+
+      <p class="section-label">Riwayat Permainan</p>
+      <div class="history-list" id="historyList"></div>
+
+      <button class="btn btn-ghost" id="clearStatsBtn">Hapus Semua Riwayat</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>GERBANG BAHASA · dibuat untuk latihan TOEFL & TOAFL · selamat terbang tinggi 🛫</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
