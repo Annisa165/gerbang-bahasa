@@ -22,6 +22,12 @@ const TOEFL_QUESTIONS = [
   { cat:'grammar', lvl:'hard', q:'The professor suggested that the report ___ revised before submission.', opts:['is','be','was','will be'], a:1, exp:'Setelah "suggested that..." digunakan subjunctive: "be revised".' },
   { cat:'grammar', lvl:'hard', q:'No sooner ___ the bell rung than the students rushed out.', opts:['had','has','did','was'], a:0, exp:'Pola "No sooner had... than..." untuk dua kejadian yang beruntun cepat.' },
   { cat:'grammar', lvl:'medium', q:'The number of international students ___ increased significantly this year.', opts:['has','have','are','were'], a:0, exp:'"The number of" dianggap subjek tunggal, jadi memakai "has".' },
+  { cat:'grammar', lvl:'hard', q:'The evidence presented by the prosecution, despite being circumstantial, ___ enough to convince the jury.', opts:['was','were','have been','are'], a:0, exp:'Subjek utama "the evidence" tunggal (uncountable), jadi "was", meski ada frasa sisipan "despite being circumstantial" di tengah.' },
+  { cat:'grammar', lvl:'hard', q:'Not until the results were finalized ___ the committee announce the winner.', opts:['did','had','has','was'], a:0, exp:'Pola "Not until... did + subjek + V1" — inversi setelah frasa negatif waktu di awal kalimat.' },
+  { cat:'grammar', lvl:'hard', q:'Were the funding available, the research team ___ able to expand the study.', opts:['would be','will be','would have been','is'], a:0, exp:'Ini conditional type 2 dengan inversi tanpa "if": "Were the funding available" = "If the funding were available", jadi klausa utama memakai "would be".' },
+  { cat:'grammar', lvl:'medium', q:'The report, having been reviewed by three separate committees, ___ finally approved.', opts:['was','were','have been','are'], a:0, exp:'Subjek utama "the report" tunggal, jadi "was", terlepas dari frasa partisipial sisipan di tengah kalimat.' },
+  { cat:'grammar', lvl:'hard', q:'Rarely ___ such a comprehensive study been conducted on this topic.', opts:['has','have','did','was'], a:0, exp:'Pola inversi "Rarely has/have + subjek + V3"; subjek "such a comprehensive study" tunggal, jadi "has".' },
+  { cat:'grammar', lvl:'hard', q:'Scarcely had the plane taken off ___ the turbulence began.', opts:['when','than','then','than when'], a:0, exp:'Pola "Scarcely had... when..." (bukan "than") untuk menyatakan kejadian yang menyusul segera.' },
 
   // ===== STRUCTURE: Written Expression (Error Identification) =====
   { cat:'error', lvl:'medium', q:"Manakah bagian bergaris bawah yang salah secara gramatikal?",
@@ -48,6 +54,24 @@ const TOEFL_QUESTIONS = [
   { cat:'error', lvl:'hard', q:"Manakah bagian bergaris bawah yang salah secara gramatikal?",
     opts:['The number of accidents','on this road','have decreased','significantly last year'], a:2,
     exp:'"The number of" dianggap subjek tunggal, sehingga kata kerjanya "has decreased".' },
+  { cat:'error', lvl:'hard', q:"Manakah bagian bergaris bawah yang salah secara gramatikal?",
+    opts:['The professor,','whom everyone agreed was brilliant,','rarely gave praise','to his own students.'], a:1,
+    exp:'"whom" adalah bentuk objek, tapi di sini dibutuhkan subjek untuk klausa "___ was brilliant", jadi seharusnya "who everyone agreed was brilliant".' },
+  { cat:'error', lvl:'medium', q:"Manakah bagian bergaris bawah yang salah secara gramatikal?",
+    opts:['The two companies,','which had been competitors for a decade,','was finally acquired','by a larger corporation.'], a:2,
+    exp:'Subjek "the two companies" jamak, jadi seharusnya "were finally acquired", bukan "was".' },
+  { cat:'error', lvl:'medium', q:"Manakah bagian bergaris bawah yang salah secara gramatikal?",
+    opts:['One of the most important','factor','in choosing a university','is the quality of its faculty.'], a:1,
+    exp:'Setelah "the most important" dalam frasa "one of the most important ___", kata bendanya harus jamak: "factors".' },
+  { cat:'error', lvl:'hard', q:"Manakah bagian bergaris bawah yang salah secara gramatikal?",
+    opts:['Scientists have discovered','a new species of frog','that they believe it is','closely related to a group thought to be extinct.'], a:2,
+    exp:'Klausa relatif tidak boleh mengulang subjek dengan kata ganti tambahan; seharusnya "that they believe is closely related", tanpa "it".' },
+  { cat:'error', lvl:'hard', q:"Manakah bagian bergaris bawah yang salah secara gramatikal?",
+    opts:['Despite her lack of experience,','she was hired','because of her enthusiasm','and because she works very hard.'], a:3,
+    exp:'Struktur harus paralel dengan "because of her enthusiasm"; seharusnya "and because of her hard work" (frasa benda, bukan klausa).' },
+  { cat:'error', lvl:'medium', q:"Manakah bagian bergaris bawah yang salah secara gramatikal?",
+    opts:['The committee members,','along with the chairperson,','is expected','to arrive before noon.'], a:2,
+    exp:'Subjek utama "the committee members" jamak; frasa "along with..." tidak mengubahnya, jadi seharusnya "are expected".' },
 
   // ===== VOCABULARY =====
   { cat:'vocab', lvl:'hard', q:'Choose the word closest in meaning to "meticulous".', opts:['careless','careful and precise','fast','generous'], a:1, exp:'"Meticulous" berarti sangat teliti dan hati-hati terhadap detail.' },
@@ -83,6 +107,40 @@ const TOEFL_QUESTIONS = [
   { cat:'reading', lvl:'hard', passage:'Economists have long debated whether technological automation ultimately destroys more jobs than it creates. Historical evidence suggests that while automation eliminates specific tasks, it also generates demand for new kinds of work that did not previously exist. Nevertheless, the transition period can cause significant hardship for workers whose skills become obsolete before new opportunities emerge.',
     q:'What can be inferred about the "transition period" mentioned in the passage?', opts:['It is always short and painless','It can be difficult for workers with outdated skills','It only affects economists','It happens before automation begins'], a:1, exp:'Paragraf menyebutkan masa transisi bisa menyulitkan pekerja yang keahliannya menjadi usang sebelum peluang baru muncul — ini soal inferensi, khas bacaan TOEFL tingkat lanjut.' },
 
+  // --- Longer academic passages (iBT-style length & question variety: main idea, detail, inference, vocabulary-in-context, purpose) ---
+  { cat:'reading', lvl:'hard', passageId:'finches', passage:"When a small population of finches arrived on the Galápagos Islands millions of years ago, they encountered an environment strikingly different from anything their ancestors had known on the South American mainland. Free from many of the predators and competitors that had constrained their diet, the finches began to diversify rapidly, a process biologists now call adaptive radiation. Over successive generations, natural selection favored individuals whose beak shapes were best suited to the particular food sources available on each island. On islands where hard seeds were abundant, birds with thick, powerful beaks capable of cracking tough shells thrived, while their thinner-beaked relatives struggled to find enough to eat. On islands where insects or soft fruit predominated, slender, pointed beaks proved more advantageous.\n\nWhat makes this case particularly instructive is not merely that the finches changed, but how quickly the change occurred relative to the vast timescales typically associated with evolution. Researchers who have studied the finches for decades have documented measurable shifts in average beak size within a single generation following a severe drought, when only the toughest seeds remained available. This finding challenged an earlier assumption among some biologists that natural selection operates so gradually that its effects are essentially invisible within a human lifetime.\n\nCritics have occasionally argued that the finches represent a special case, unlikely to generalize to other species facing less dramatic environmental pressures. Yet subsequent studies of other organisms, from guppies in Trinidadian streams to lizards on Caribbean islands, have revealed similarly rapid adaptive shifts, suggesting that the finches are not an anomaly but rather a particularly well-documented example of a broader evolutionary principle.\n\nNone of this diminishes the importance of gradual change over geological time, which remains central to understanding how entirely new species arise. Rather, it suggests that evolution operates on multiple timescales simultaneously.",
+    q:'What is the main point of the passage?', opts:['Galápagos finches are the only species known to evolve quickly.','Evolution can occur more rapidly than previously assumed, as shown by studies of Galápagos finches.','Natural selection no longer applies to modern bird populations.','Beak shape has no real effect on a finch\'s ability to survive.'], a:1, exp:'Gagasan utama: evolusi bisa terjadi lebih cepat dari dugaan sebelumnya, dibuktikan lewat studi burung finch Galápagos.' },
+  { cat:'reading', lvl:'hard', passageId:'finches', passage:"When a small population of finches arrived on the Galápagos Islands millions of years ago, they encountered an environment strikingly different from anything their ancestors had known on the South American mainland. Free from many of the predators and competitors that had constrained their diet, the finches began to diversify rapidly, a process biologists now call adaptive radiation. Over successive generations, natural selection favored individuals whose beak shapes were best suited to the particular food sources available on each island. On islands where hard seeds were abundant, birds with thick, powerful beaks capable of cracking tough shells thrived, while their thinner-beaked relatives struggled to find enough to eat. On islands where insects or soft fruit predominated, slender, pointed beaks proved more advantageous.\n\nWhat makes this case particularly instructive is not merely that the finches changed, but how quickly the change occurred relative to the vast timescales typically associated with evolution. Researchers who have studied the finches for decades have documented measurable shifts in average beak size within a single generation following a severe drought, when only the toughest seeds remained available. This finding challenged an earlier assumption among some biologists that natural selection operates so gradually that its effects are essentially invisible within a human lifetime.\n\nCritics have occasionally argued that the finches represent a special case, unlikely to generalize to other species facing less dramatic environmental pressures. Yet subsequent studies of other organisms, from guppies in Trinidadian streams to lizards on Caribbean islands, have revealed similarly rapid adaptive shifts, suggesting that the finches are not an anomaly but rather a particularly well-documented example of a broader evolutionary principle.\n\nNone of this diminishes the importance of gradual change over geological time, which remains central to understanding how entirely new species arise. Rather, it suggests that evolution operates on multiple timescales simultaneously.",
+    q:'According to the passage, what happened to thin-beaked finches on islands where hard seeds were abundant?', opts:['They developed thicker beaks within one generation.','They struggled to find enough food.','They migrated to islands with softer food.','They were unaffected by the change in food supply.'], a:1, exp:'Teks menyebutkan burung berparuh tipis kesulitan mendapat cukup makanan di pulau dengan biji-bijian keras.' },
+  { cat:'reading', lvl:'hard', passageId:'finches', passage:"When a small population of finches arrived on the Galápagos Islands millions of years ago, they encountered an environment strikingly different from anything their ancestors had known on the South American mainland. Free from many of the predators and competitors that had constrained their diet, the finches began to diversify rapidly, a process biologists now call adaptive radiation. Over successive generations, natural selection favored individuals whose beak shapes were best suited to the particular food sources available on each island. On islands where hard seeds were abundant, birds with thick, powerful beaks capable of cracking tough shells thrived, while their thinner-beaked relatives struggled to find enough to eat. On islands where insects or soft fruit predominated, slender, pointed beaks proved more advantageous.\n\nWhat makes this case particularly instructive is not merely that the finches changed, but how quickly the change occurred relative to the vast timescales typically associated with evolution. Researchers who have studied the finches for decades have documented measurable shifts in average beak size within a single generation following a severe drought, when only the toughest seeds remained available. This finding challenged an earlier assumption among some biologists that natural selection operates so gradually that its effects are essentially invisible within a human lifetime.\n\nCritics have occasionally argued that the finches represent a special case, unlikely to generalize to other species facing less dramatic environmental pressures. Yet subsequent studies of other organisms, from guppies in Trinidadian streams to lizards on Caribbean islands, have revealed similarly rapid adaptive shifts, suggesting that the finches are not an anomaly but rather a particularly well-documented example of a broader evolutionary principle.\n\nNone of this diminishes the importance of gradual change over geological time, which remains central to understanding how entirely new species arise. Rather, it suggests that evolution operates on multiple timescales simultaneously.",
+    q:'It can be inferred from the passage that the earlier assumption among some biologists was that:', opts:['natural selection could produce visible change within a single generation.','evolutionary change happens too slowly to observe within a human lifetime.','beak shape is unrelated to diet.','droughts have no impact on bird populations.'], a:1, exp:'Kalimat "operates so gradually that its effects are essentially invisible within a human lifetime" menyiratkan asumsi lama bahwa evolusi terlalu lambat untuk diamati.' },
+  { cat:'reading', lvl:'hard', passageId:'finches', passage:"When a small population of finches arrived on the Galápagos Islands millions of years ago, they encountered an environment strikingly different from anything their ancestors had known on the South American mainland. Free from many of the predators and competitors that had constrained their diet, the finches began to diversify rapidly, a process biologists now call adaptive radiation. Over successive generations, natural selection favored individuals whose beak shapes were best suited to the particular food sources available on each island. On islands where hard seeds were abundant, birds with thick, powerful beaks capable of cracking tough shells thrived, while their thinner-beaked relatives struggled to find enough to eat. On islands where insects or soft fruit predominated, slender, pointed beaks proved more advantageous.\n\nWhat makes this case particularly instructive is not merely that the finches changed, but how quickly the change occurred relative to the vast timescales typically associated with evolution. Researchers who have studied the finches for decades have documented measurable shifts in average beak size within a single generation following a severe drought, when only the toughest seeds remained available. This finding challenged an earlier assumption among some biologists that natural selection operates so gradually that its effects are essentially invisible within a human lifetime.\n\nCritics have occasionally argued that the finches represent a special case, unlikely to generalize to other species facing less dramatic environmental pressures. Yet subsequent studies of other organisms, from guppies in Trinidadian streams to lizards on Caribbean islands, have revealed similarly rapid adaptive shifts, suggesting that the finches are not an anomaly but rather a particularly well-documented example of a broader evolutionary principle.\n\nNone of this diminishes the importance of gradual change over geological time, which remains central to understanding how entirely new species arise. Rather, it suggests that evolution operates on multiple timescales simultaneously.",
+    q:'The word "anomaly" in the passage is closest in meaning to:', opts:['a common pattern','an unusual exception','a controlled experiment','a gradual process'], a:1, exp:'"Anomaly" berarti sesuatu yang menyimpang dari kebiasaan/kelaziman — sinonimnya "an unusual exception".' },
+  { cat:'reading', lvl:'hard', passageId:'finches', passage:"When a small population of finches arrived on the Galápagos Islands millions of years ago, they encountered an environment strikingly different from anything their ancestors had known on the South American mainland. Free from many of the predators and competitors that had constrained their diet, the finches began to diversify rapidly, a process biologists now call adaptive radiation. Over successive generations, natural selection favored individuals whose beak shapes were best suited to the particular food sources available on each island. On islands where hard seeds were abundant, birds with thick, powerful beaks capable of cracking tough shells thrived, while their thinner-beaked relatives struggled to find enough to eat. On islands where insects or soft fruit predominated, slender, pointed beaks proved more advantageous.\n\nWhat makes this case particularly instructive is not merely that the finches changed, but how quickly the change occurred relative to the vast timescales typically associated with evolution. Researchers who have studied the finches for decades have documented measurable shifts in average beak size within a single generation following a severe drought, when only the toughest seeds remained available. This finding challenged an earlier assumption among some biologists that natural selection operates so gradually that its effects are essentially invisible within a human lifetime.\n\nCritics have occasionally argued that the finches represent a special case, unlikely to generalize to other species facing less dramatic environmental pressures. Yet subsequent studies of other organisms, from guppies in Trinidadian streams to lizards on Caribbean islands, have revealed similarly rapid adaptive shifts, suggesting that the finches are not an anomaly but rather a particularly well-documented example of a broader evolutionary principle.\n\nNone of this diminishes the importance of gradual change over geological time, which remains central to understanding how entirely new species arise. Rather, it suggests that evolution operates on multiple timescales simultaneously.",
+    q:'What is the primary purpose of the final paragraph?', opts:['To argue that gradual evolution theory is incorrect.','To clarify that rapid adaptation and gradual species formation both play roles in evolution.','To introduce a new species of finch.','To criticize researchers who study finches.'], a:1, exp:'Paragraf terakhir menegaskan bahwa perubahan cepat dan perubahan bertahap sama-sama berperan dalam evolusi, bukan saling meniadakan.' },
+
+  { cat:'reading', lvl:'hard', passageId:'industrial', passage:"The rapid growth of cities during the nineteenth century was one of the most visible consequences of industrialization, yet the process was far messier and more contested than textbook summaries sometimes suggest. As factories multiplied in urban centers, they created enormous demand for labor, drawing large numbers of rural workers away from agricultural life. For many of these migrants, the move promised higher wages than farming could offer, but it also meant adapting to unfamiliar and often harsh conditions: overcrowded housing, unsanitary water supplies, and workdays that could stretch to fourteen hours or more.\n\nCity governments, most of which had been designed to manage populations a fraction of their new size, initially struggled to respond. Basic infrastructure such as sewage systems, clean water delivery, and organized waste removal lagged years behind population growth in many industrial cities, contributing to repeated outbreaks of disease. It was not until these public health crises became impossible to ignore that municipal authorities began investing seriously in infrastructure, often prompted more by fear of epidemics spreading to wealthier neighborhoods than by concern for the poor alone.\n\nLabor conditions within factories generated their own set of tensions. Workers, lacking legal protections that are taken for granted today, began organizing collectively to demand shorter hours, safer conditions, and fairer pay. Over time, sustained pressure from labor movements, combined with growing public sympathy following well-publicized workplace disasters, gradually pushed governments toward regulating working conditions.\n\nIt would be a mistake to view industrial urbanization as a simple story of progress steadily improving life for everyone involved. For a significant stretch of the nineteenth century, conditions for many urban workers arguably worsened before the reforms that we now associate with industrial-era progress finally took hold.",
+    q:'What is the main point of the passage?', opts:['Industrialization immediately improved city life for all residents.','The growth of industrial cities brought both economic opportunity and serious hardship before conditions eventually improved.','City governments successfully prevented disease outbreaks from the start.','Factory workers had no interest in organizing for better conditions.'], a:1, exp:'Gagasan utama: pertumbuhan kota industri membawa peluang sekaligus kesulitan besar, sebelum akhirnya kondisi membaik.' },
+  { cat:'reading', lvl:'hard', passageId:'industrial', passage:"The rapid growth of cities during the nineteenth century was one of the most visible consequences of industrialization, yet the process was far messier and more contested than textbook summaries sometimes suggest. As factories multiplied in urban centers, they created enormous demand for labor, drawing large numbers of rural workers away from agricultural life. For many of these migrants, the move promised higher wages than farming could offer, but it also meant adapting to unfamiliar and often harsh conditions: overcrowded housing, unsanitary water supplies, and workdays that could stretch to fourteen hours or more.\n\nCity governments, most of which had been designed to manage populations a fraction of their new size, initially struggled to respond. Basic infrastructure such as sewage systems, clean water delivery, and organized waste removal lagged years behind population growth in many industrial cities, contributing to repeated outbreaks of disease. It was not until these public health crises became impossible to ignore that municipal authorities began investing seriously in infrastructure, often prompted more by fear of epidemics spreading to wealthier neighborhoods than by concern for the poor alone.\n\nLabor conditions within factories generated their own set of tensions. Workers, lacking legal protections that are taken for granted today, began organizing collectively to demand shorter hours, safer conditions, and fairer pay. Over time, sustained pressure from labor movements, combined with growing public sympathy following well-publicized workplace disasters, gradually pushed governments toward regulating working conditions.\n\nIt would be a mistake to view industrial urbanization as a simple story of progress steadily improving life for everyone involved. For a significant stretch of the nineteenth century, conditions for many urban workers arguably worsened before the reforms that we now associate with industrial-era progress finally took hold.",
+    q:'According to the passage, what initially motivated city governments to invest in infrastructure?', opts:['Requests from factory owners','Fear of disease spreading to wealthier areas','A sudden increase in tax revenue','Pressure from rural landowners'], a:1, exp:'Teks menyebutkan pemerintah kota terdorong lebih karena takut wabah menyebar ke lingkungan kaya, bukan semata kepedulian pada kaum miskin.' },
+  { cat:'reading', lvl:'hard', passageId:'industrial', passage:"The rapid growth of cities during the nineteenth century was one of the most visible consequences of industrialization, yet the process was far messier and more contested than textbook summaries sometimes suggest. As factories multiplied in urban centers, they created enormous demand for labor, drawing large numbers of rural workers away from agricultural life. For many of these migrants, the move promised higher wages than farming could offer, but it also meant adapting to unfamiliar and often harsh conditions: overcrowded housing, unsanitary water supplies, and workdays that could stretch to fourteen hours or more.\n\nCity governments, most of which had been designed to manage populations a fraction of their new size, initially struggled to respond. Basic infrastructure such as sewage systems, clean water delivery, and organized waste removal lagged years behind population growth in many industrial cities, contributing to repeated outbreaks of disease. It was not until these public health crises became impossible to ignore that municipal authorities began investing seriously in infrastructure, often prompted more by fear of epidemics spreading to wealthier neighborhoods than by concern for the poor alone.\n\nLabor conditions within factories generated their own set of tensions. Workers, lacking legal protections that are taken for granted today, began organizing collectively to demand shorter hours, safer conditions, and fairer pay. Over time, sustained pressure from labor movements, combined with growing public sympathy following well-publicized workplace disasters, gradually pushed governments toward regulating working conditions.\n\nIt would be a mistake to view industrial urbanization as a simple story of progress steadily improving life for everyone involved. For a significant stretch of the nineteenth century, conditions for many urban workers arguably worsened before the reforms that we now associate with industrial-era progress finally took hold.",
+    q:'What can be inferred about legal protections for workers during this period?', opts:['They were comprehensive and well enforced.','They were largely absent, prompting workers to organize collectively.','They existed only for factory owners.','They had been in place since the start of industrialization.'], a:1, exp:'Teks menyebutkan pekerja "lacking legal protections", sehingga mereka berorganisasi sendiri — menyiratkan perlindungan hukum saat itu masih minim.' },
+  { cat:'reading', lvl:'hard', passageId:'industrial', passage:"The rapid growth of cities during the nineteenth century was one of the most visible consequences of industrialization, yet the process was far messier and more contested than textbook summaries sometimes suggest. As factories multiplied in urban centers, they created enormous demand for labor, drawing large numbers of rural workers away from agricultural life. For many of these migrants, the move promised higher wages than farming could offer, but it also meant adapting to unfamiliar and often harsh conditions: overcrowded housing, unsanitary water supplies, and workdays that could stretch to fourteen hours or more.\n\nCity governments, most of which had been designed to manage populations a fraction of their new size, initially struggled to respond. Basic infrastructure such as sewage systems, clean water delivery, and organized waste removal lagged years behind population growth in many industrial cities, contributing to repeated outbreaks of disease. It was not until these public health crises became impossible to ignore that municipal authorities began investing seriously in infrastructure, often prompted more by fear of epidemics spreading to wealthier neighborhoods than by concern for the poor alone.\n\nLabor conditions within factories generated their own set of tensions. Workers, lacking legal protections that are taken for granted today, began organizing collectively to demand shorter hours, safer conditions, and fairer pay. Over time, sustained pressure from labor movements, combined with growing public sympathy following well-publicized workplace disasters, gradually pushed governments toward regulating working conditions.\n\nIt would be a mistake to view industrial urbanization as a simple story of progress steadily improving life for everyone involved. For a significant stretch of the nineteenth century, conditions for many urban workers arguably worsened before the reforms that we now associate with industrial-era progress finally took hold.",
+    q:'The word "lagged" in the passage is closest in meaning to:', opts:['advanced ahead of','fell behind','were destroyed by','increased rapidly with'], a:1, exp:'"Lagged" berarti tertinggal / gagal mengejar — sinonimnya "fell behind".' },
+  { cat:'reading', lvl:'hard', passageId:'industrial', passage:"The rapid growth of cities during the nineteenth century was one of the most visible consequences of industrialization, yet the process was far messier and more contested than textbook summaries sometimes suggest. As factories multiplied in urban centers, they created enormous demand for labor, drawing large numbers of rural workers away from agricultural life. For many of these migrants, the move promised higher wages than farming could offer, but it also meant adapting to unfamiliar and often harsh conditions: overcrowded housing, unsanitary water supplies, and workdays that could stretch to fourteen hours or more.\n\nCity governments, most of which had been designed to manage populations a fraction of their new size, initially struggled to respond. Basic infrastructure such as sewage systems, clean water delivery, and organized waste removal lagged years behind population growth in many industrial cities, contributing to repeated outbreaks of disease. It was not until these public health crises became impossible to ignore that municipal authorities began investing seriously in infrastructure, often prompted more by fear of epidemics spreading to wealthier neighborhoods than by concern for the poor alone.\n\nLabor conditions within factories generated their own set of tensions. Workers, lacking legal protections that are taken for granted today, began organizing collectively to demand shorter hours, safer conditions, and fairer pay. Over time, sustained pressure from labor movements, combined with growing public sympathy following well-publicized workplace disasters, gradually pushed governments toward regulating working conditions.\n\nIt would be a mistake to view industrial urbanization as a simple story of progress steadily improving life for everyone involved. For a significant stretch of the nineteenth century, conditions for many urban workers arguably worsened before the reforms that we now associate with industrial-era progress finally took hold.",
+    q:'Why does the author include the final paragraph?', opts:['To summarize statistics about city populations.','To caution against viewing industrial urbanization as a straightforward story of progress.','To argue that industrialization should never have happened.','To describe a specific strike in detail.'], a:1, exp:'Paragraf terakhir memperingatkan pembaca agar tidak melihat urbanisasi industri sebagai kisah kemajuan yang sederhana dan lurus.' },
+
+  { cat:'reading', lvl:'hard', passageId:'memory', passage:"Long before neuroscientists could observe the brain directly, psychologists had already begun questioning a common intuition: that memory functions something like a video recorder, faithfully storing experiences for later playback. Decades of research have instead revealed memory to be a reconstructive process, one in which the brain assembles a plausible account of the past using fragments of stored information combined with expectations, assumptions, and even suggestions encountered after the original event.\n\nOne of the most striking demonstrations of this reconstructive quality comes from studies in which researchers exposed participants to a simulated event and later asked them a series of questions, some of which subtly introduced false details. A significant proportion of participants later recalled the false details as though they had witnessed them directly, expressing genuine confidence in memories that had never actually occurred. This phenomenon has significant implications for fields such as criminal justice, where eyewitness testimony has historically carried substantial weight despite being, according to this research, more malleable than most people assume.\n\nIt would be misleading, however, to conclude that memory is simply unreliable in every respect. Certain types of memories, particularly those tied to strong emotional significance, tend to be recalled with greater consistency over time, even if some peripheral details remain vulnerable to distortion.\n\nUnderstanding memory as reconstructive rather than reproductive does not diminish its importance; if anything, it highlights how remarkable the process is. Rather than storing every experience in exhaustive detail, the brain appears to prioritize efficiency, retaining the gist of experiences while filling in gaps as needed. This efficiency, however, comes at the cost of occasional inaccuracy.",
+    q:'What is the main point of the passage?', opts:['Memory works exactly like a video recording device.','Memory is a reconstructive process that balances efficiency with occasional inaccuracy.','Emotional memories are always completely inaccurate.','Neuroscience has proven that memory cannot be studied scientifically.'], a:1, exp:'Gagasan utama: memori adalah proses rekonstruktif yang menyeimbangkan efisiensi dengan potensi ketidakakuratan.' },
+  { cat:'reading', lvl:'hard', passageId:'memory', passage:"Long before neuroscientists could observe the brain directly, psychologists had already begun questioning a common intuition: that memory functions something like a video recorder, faithfully storing experiences for later playback. Decades of research have instead revealed memory to be a reconstructive process, one in which the brain assembles a plausible account of the past using fragments of stored information combined with expectations, assumptions, and even suggestions encountered after the original event.\n\nOne of the most striking demonstrations of this reconstructive quality comes from studies in which researchers exposed participants to a simulated event and later asked them a series of questions, some of which subtly introduced false details. A significant proportion of participants later recalled the false details as though they had witnessed them directly, expressing genuine confidence in memories that had never actually occurred. This phenomenon has significant implications for fields such as criminal justice, where eyewitness testimony has historically carried substantial weight despite being, according to this research, more malleable than most people assume.\n\nIt would be misleading, however, to conclude that memory is simply unreliable in every respect. Certain types of memories, particularly those tied to strong emotional significance, tend to be recalled with greater consistency over time, even if some peripheral details remain vulnerable to distortion.\n\nUnderstanding memory as reconstructive rather than reproductive does not diminish its importance; if anything, it highlights how remarkable the process is. Rather than storing every experience in exhaustive detail, the brain appears to prioritize efficiency, retaining the gist of experiences while filling in gaps as needed. This efficiency, however, comes at the cost of occasional inaccuracy.",
+    q:'In the study described, what happened when researchers introduced false details through questions?', opts:['Participants immediately recognized the details as false.','Many participants later recalled the false details as real, with genuine confidence.','Participants refused to answer further questions.','The false details had no effect on participants\' memories.'], a:1, exp:'Teks menyebutkan banyak partisipan kemudian mengingat detail palsu itu seolah nyata, dengan keyakinan penuh.' },
+  { cat:'reading', lvl:'hard', passageId:'memory', passage:"Long before neuroscientists could observe the brain directly, psychologists had already begun questioning a common intuition: that memory functions something like a video recorder, faithfully storing experiences for later playback. Decades of research have instead revealed memory to be a reconstructive process, one in which the brain assembles a plausible account of the past using fragments of stored information combined with expectations, assumptions, and even suggestions encountered after the original event.\n\nOne of the most striking demonstrations of this reconstructive quality comes from studies in which researchers exposed participants to a simulated event and later asked them a series of questions, some of which subtly introduced false details. A significant proportion of participants later recalled the false details as though they had witnessed them directly, expressing genuine confidence in memories that had never actually occurred. This phenomenon has significant implications for fields such as criminal justice, where eyewitness testimony has historically carried substantial weight despite being, according to this research, more malleable than most people assume.\n\nIt would be misleading, however, to conclude that memory is simply unreliable in every respect. Certain types of memories, particularly those tied to strong emotional significance, tend to be recalled with greater consistency over time, even if some peripheral details remain vulnerable to distortion.\n\nUnderstanding memory as reconstructive rather than reproductive does not diminish its importance; if anything, it highlights how remarkable the process is. Rather than storing every experience in exhaustive detail, the brain appears to prioritize efficiency, retaining the gist of experiences while filling in gaps as needed. This efficiency, however, comes at the cost of occasional inaccuracy.",
+    q:'What does the passage suggest about eyewitness testimony in criminal justice?', opts:['It is completely unreliable and should never be used.','It may carry more certainty in courtrooms than the malleability of memory actually warrants.','It is unaffected by how questions are phrased.','It has never been studied by researchers.'], a:1, exp:'Ini soal inferensi: testimoni saksi mata sering dianggap sangat meyakinkan di pengadilan, padahal riset menunjukkan memori lebih mudah berubah dari yang diasumsikan.' },
+  { cat:'reading', lvl:'hard', passageId:'memory', passage:"Long before neuroscientists could observe the brain directly, psychologists had already begun questioning a common intuition: that memory functions something like a video recorder, faithfully storing experiences for later playback. Decades of research have instead revealed memory to be a reconstructive process, one in which the brain assembles a plausible account of the past using fragments of stored information combined with expectations, assumptions, and even suggestions encountered after the original event.\n\nOne of the most striking demonstrations of this reconstructive quality comes from studies in which researchers exposed participants to a simulated event and later asked them a series of questions, some of which subtly introduced false details. A significant proportion of participants later recalled the false details as though they had witnessed them directly, expressing genuine confidence in memories that had never actually occurred. This phenomenon has significant implications for fields such as criminal justice, where eyewitness testimony has historically carried substantial weight despite being, according to this research, more malleable than most people assume.\n\nIt would be misleading, however, to conclude that memory is simply unreliable in every respect. Certain types of memories, particularly those tied to strong emotional significance, tend to be recalled with greater consistency over time, even if some peripheral details remain vulnerable to distortion.\n\nUnderstanding memory as reconstructive rather than reproductive does not diminish its importance; if anything, it highlights how remarkable the process is. Rather than storing every experience in exhaustive detail, the brain appears to prioritize efficiency, retaining the gist of experiences while filling in gaps as needed. This efficiency, however, comes at the cost of occasional inaccuracy.",
+    q:'The word "malleable" in the passage is closest in meaning to:', opts:['permanent and fixed','easily shaped or altered','completely accurate','impossible to study'], a:1, exp:'"Malleable" berarti mudah dibentuk/diubah — sinonimnya "easily shaped or altered".' },
+  { cat:'reading', lvl:'hard', passageId:'memory', passage:"Long before neuroscientists could observe the brain directly, psychologists had already begun questioning a common intuition: that memory functions something like a video recorder, faithfully storing experiences for later playback. Decades of research have instead revealed memory to be a reconstructive process, one in which the brain assembles a plausible account of the past using fragments of stored information combined with expectations, assumptions, and even suggestions encountered after the original event.\n\nOne of the most striking demonstrations of this reconstructive quality comes from studies in which researchers exposed participants to a simulated event and later asked them a series of questions, some of which subtly introduced false details. A significant proportion of participants later recalled the false details as though they had witnessed them directly, expressing genuine confidence in memories that had never actually occurred. This phenomenon has significant implications for fields such as criminal justice, where eyewitness testimony has historically carried substantial weight despite being, according to this research, more malleable than most people assume.\n\nIt would be misleading, however, to conclude that memory is simply unreliable in every respect. Certain types of memories, particularly those tied to strong emotional significance, tend to be recalled with greater consistency over time, even if some peripheral details remain vulnerable to distortion.\n\nUnderstanding memory as reconstructive rather than reproductive does not diminish its importance; if anything, it highlights how remarkable the process is. Rather than storing every experience in exhaustive detail, the brain appears to prioritize efficiency, retaining the gist of experiences while filling in gaps as needed. This efficiency, however, comes at the cost of occasional inaccuracy.",
+    q:'What is the purpose of the paragraph beginning "It would be misleading"?', opts:['To argue that memory research is flawed.','To qualify the earlier claim by noting that not all memories are equally unreliable.','To introduce a new study on false memories.','To conclude that emotional memories are always distorted.'], a:1, exp:'Paragraf ini membatasi klaim sebelumnya dengan menjelaskan bahwa tidak semua jenis memori sama-sama rentan terhadap distorsi.' },
+
   // ===== LISTENING (simulated with browser text-to-speech) =====
   { cat:'listening', lvl:'easy', audio:'The seminar on climate change will begin at nine thirty in the morning in the main auditorium.',
     q:'What time does the seminar begin?', opts:['9:00','9:30','10:30','9:15'], a:1, exp:'Audio menyebutkan "nine thirty in the morning" (9:30 pagi).' },
@@ -94,22 +152,28 @@ const TOEFL_QUESTIONS = [
     q:'What is the deadline mentioned?', opts:['End of January','End of February','End of March','End of April'], a:2, exp:'Audio menyebutkan batas waktu adalah akhir bulan Maret.' },
   { cat:'listening', lvl:'medium', audio:'The library will be closed on Sunday for annual maintenance and will reopen on Monday morning.',
     q:'When will the library reopen?', opts:['Sunday afternoon','Monday morning','Tuesday','It will not reopen'], a:1, exp:'Audio menyebutkan perpustakaan akan buka kembali Senin pagi.' },
+
+  // --- Longer mini-lecture / conversation (iBT-style listening, 3 questions per clip) ---
+  { cat:'listening', lvl:'hard', passageId:'procrastination', audio:"Today I want to talk briefly about why some students struggle with procrastination even when they clearly understand the consequences of delaying their work. Research suggests that procrastination isn't primarily about poor time management, as many people assume. Instead, it's often driven by emotional regulation: people delay tasks that trigger uncomfortable feelings such as anxiety or self-doubt. Interestingly, studies have found that people who are more skilled at managing their emotions in other areas of life tend to procrastinate less, even if their actual time-management skills are no better than everyone else's.",
+    q:'According to the lecture, what is procrastination primarily driven by?', opts:['Poor time-management skills','Emotional regulation and avoiding uncomfortable feelings','Lack of intelligence','Having too much free time'], a:1, exp:'Audio menyebutkan penundaan lebih banyak didorong oleh regulasi emosi, bukan sekadar manajemen waktu yang buruk.' },
+  { cat:'listening', lvl:'hard', passageId:'procrastination', audio:"Today I want to talk briefly about why some students struggle with procrastination even when they clearly understand the consequences of delaying their work. Research suggests that procrastination isn't primarily about poor time management, as many people assume. Instead, it's often driven by emotional regulation: people delay tasks that trigger uncomfortable feelings such as anxiety or self-doubt. Interestingly, studies have found that people who are more skilled at managing their emotions in other areas of life tend to procrastinate less, even if their actual time-management skills are no better than everyone else's.",
+    q:'What did the studies mentioned in the lecture find about people skilled at managing emotions?', opts:['They have better time-management skills than others.','They tend to procrastinate less, even without better time-management skills.','They never feel anxiety.','They procrastinate more than average.'], a:1, exp:'Audio menyebutkan mereka cenderung lebih sedikit menunda, meski keterampilan manajemen waktunya tidak lebih baik.' },
+  { cat:'listening', lvl:'hard', passageId:'procrastination', audio:"Today I want to talk briefly about why some students struggle with procrastination even when they clearly understand the consequences of delaying their work. Research suggests that procrastination isn't primarily about poor time management, as many people assume. Instead, it's often driven by emotional regulation: people delay tasks that trigger uncomfortable feelings such as anxiety or self-doubt. Interestingly, studies have found that people who are more skilled at managing their emotions in other areas of life tend to procrastinate less, even if their actual time-management skills are no better than everyone else's.",
+    q:'What can be inferred about the common assumption regarding procrastination mentioned in the lecture?', opts:['It is confirmed by the research described.','It is challenged by the research, which points to emotional causes instead.','It has never been studied before.','It applies only to students, not adults.'], a:1, exp:'Ini soal inferensi: asumsi umum (soal manajemen waktu) dibantah oleh riset yang justru menunjuk penyebab emosional.' },
+  { cat:'listening', lvl:'hard', passageId:'advisor', audio:"A student is talking to her academic advisor. Student: I'm thinking about switching my major from economics to environmental science, but I'm worried it will delay my graduation. Advisor: That's a fair concern, but if you take two summer courses next year, you could still graduate on time, since several of your economics credits will count toward the environmental science requirements. Student: That's a relief. I was worried I'd have to start almost from scratch.",
+    q:'Why is the student considering talking to her advisor?', opts:['She wants to drop out of school.','She is considering switching her major and is worried about graduating on time.','She failed a course.','She wants to change her summer job.'], a:1, exp:'Audio menyebutkan mahasiswi mempertimbangkan pindah jurusan dan khawatir soal kelulusan tepat waktu.' },
+  { cat:'listening', lvl:'hard', passageId:'advisor', audio:"A student is talking to her academic advisor. Student: I'm thinking about switching my major from economics to environmental science, but I'm worried it will delay my graduation. Advisor: That's a fair concern, but if you take two summer courses next year, you could still graduate on time, since several of your economics credits will count toward the environmental science requirements. Student: That's a relief. I was worried I'd have to start almost from scratch.",
+    q:'According to the advisor, how can the student stay on track to graduate on time?', opts:['By taking two summer courses next year.','By switching back to economics.','By taking a full extra year.','By dropping all her current credits.'], a:0, exp:'Penasihat menyarankan mengambil dua mata kuliah musim panas tahun depan agar tetap lulus tepat waktu.' },
+  { cat:'listening', lvl:'hard', passageId:'advisor', audio:"A student is talking to her academic advisor. Student: I'm thinking about switching my major from economics to environmental science, but I'm worried it will delay my graduation. Advisor: That's a fair concern, but if you take two summer courses next year, you could still graduate on time, since several of your economics credits will count toward the environmental science requirements. Student: That's a relief. I was worried I'd have to start almost from scratch.",
+    q:'What can be inferred about the student\'s reaction at the end of the conversation?', opts:['She is more anxious than before.','She feels relieved because switching majors won\'t be as difficult as she feared.','She decided not to switch her major.','She is confused by the advisor\'s answer.'], a:1, exp:'Kalimat "That\'s a relief" menunjukkan ia merasa lega karena pindah jurusan ternyata tidak sesulit yang ia khawatirkan.' },
 ];
 
 const TOAFL_QUESTIONS = [
-  // ===== MUFRADAT (Vocabulary) =====
-  { cat:'vocab', lvl:'easy', rtl:true, q:'كِتَابٌ', opts:['Meja','Buku','Pintu','Rumah'], a:1, exp:'"كِتَابٌ" (kitābun) artinya buku.' },
-  { cat:'vocab', lvl:'easy', rtl:true, q:'مَدْرَسَةٌ', opts:['Sekolah','Pasar','Masjid','Kantor'], a:0, exp:'"مَدْرَسَةٌ" (madrasatun) artinya sekolah.' },
-  { cat:'vocab', lvl:'easy', rtl:true, q:'طَبِيبٌ', opts:['Petani','Dokter','Guru','Pedagang'], a:1, exp:'"طَبِيبٌ" (thabībun) artinya dokter.' },
-  { cat:'vocab', lvl:'medium', rtl:true, q:'سَرِيعٌ', opts:['Lambat','Cepat','Besar','Kecil'], a:1, exp:'"سَرِيعٌ" (sarī\'un) artinya cepat.' },
-  { cat:'vocab', lvl:'medium', rtl:true, q:'جَمِيلٌ', opts:['Jelek','Indah / cantik','Tinggi','Rendah'], a:1, exp:'"جَمِيلٌ" (jamīlun) artinya indah atau cantik.' },
-  { cat:'vocab', lvl:'medium', rtl:true, q:'بَعِيدٌ', opts:['Dekat','Jauh','Tinggi','Luas'], a:1, exp:'"بَعِيدٌ" (ba\'īdun) artinya jauh.' },
-  { cat:'vocab', lvl:'easy', rtl:true, q:'كَبِيرٌ', opts:['Kecil','Besar','Baru','Lama'], a:1, exp:'"كَبِيرٌ" (kabīrun) artinya besar.' },
-  { cat:'vocab', lvl:'easy', rtl:true, q:'صَدِيقٌ', opts:['Musuh','Teman','Tetangga','Tamu'], a:1, exp:'"صَدِيقٌ" (shadīqun) artinya teman.' },
-  { cat:'vocab', lvl:'hard', rtl:true, q:'مُهِمٌّ', opts:['Tidak penting','Penting','Mudah','Sulit'], a:1, exp:'"مُهِمٌّ" (muhimmun) artinya penting.' },
-  { cat:'vocab', lvl:'medium', rtl:true, q:'جَدِيدٌ', opts:['Lama','Baru','Rusak','Bersih'], a:1, exp:'"جَدِيدٌ" (jadīdun) artinya baru.' },
-  { cat:'vocab', lvl:'hard', rtl:true, q:'مَشْغُولٌ', opts:['Santai','Sibuk','Tidur','Lapar'], a:1, exp:'"مَشْغُولٌ" (masyghūlun) artinya sibuk.' },
-  { cat:'vocab', lvl:'hard', rtl:true, q:'هَادِئٌ', opts:['Ribut','Tenang','Marah','Cepat'], a:1, exp:'"هَادِئٌ" (hādi\'un) artinya tenang.' },
+  // Catatan struktur: TOAFL asli terdiri dari 3 bagian resmi — Istima', Qawaid/Tarkib,
+  // dan Qira'ah. Kosakata (Mufradat) di sini TIDAK lagi jadi section terpisah,
+  // melainkan diuji dalam konteks kalimat di bagian Qira'ah (lihat "vocabulary in
+  // context" di bawah), sesuai format tes aslinya. Untuk hafalan kosakata murni,
+  // pakai menu Belajar → Flashcard.
 
   // ===== TARAKIB / QAWA'ID (Grammar) =====
   { cat:'grammar', lvl:'medium', q:'Kata "كِتَابٌ" dalam kalimat "هَذَا كِتَابٌ جَدِيدٌ" berkedudukan sebagai apa?', opts:['Mubtada','Khabar','Fa\'il','Maf\'ul bih'], a:1, exp:'"هَذَا" adalah mubtada (subjek), sedangkan "كِتَابٌ جَدِيدٌ" adalah khabar (predikat/keterangan).' },
@@ -128,8 +192,34 @@ const TOAFL_QUESTIONS = [
   { cat:'grammar', lvl:'medium', rtl:true, q:'أَيْنَ الْمَكْتَبَةُ؟ — kalimat ini berarti:', opts:['Kapan perpustakaan?','Di mana perpustakaan?','Apa itu perpustakaan?','Siapa di perpustakaan?'], a:1, exp:'"أَيْنَ" berarti "di mana", jadi kalimat ini bertanya lokasi perpustakaan.' },
   { cat:'grammar', lvl:'easy', q:'Huruf athaf (penghubung) yang berarti "dan" adalah:', opts:['أَوْ','وَ','لَكِنْ','ثُمَّ'], a:1, exp:'"وَ" adalah huruf athaf yang berarti "dan".' },
   { cat:'grammar', lvl:'hard', q:'Kata sifat (na\'at) yang tepat untuk melengkapi "طَالِبٌ ___" (mahasiswa yang rajin) adalah:', opts:['مُجْتَهِدٌ','مُجْتَهِدَةٌ','مُجْتَهِدُونَ','مُجْتَهِدَتَانِ'], a:0, exp:'Na\'at harus sesuai man\'ut dalam jenis dan jumlah. "طَالِبٌ" tunggal mudzakkar, jadi na\'at-nya "مُجْتَهِدٌ".' },
+  { cat:'grammar', lvl:'hard', q:'Bentuk fi\'il majhul (pasif) jamak yang tepat untuk melengkapi: "الطُّلَّابُ الَّذِينَ نَجَحُوا ___ بِجَائِزَةٍ" (para mahasiswa yang lulus ___ hadiah)?', opts:['أَعْطَوْا','أُعْطُوا','يُعْطِي','أَعْطَى'], a:1, exp:'Fi\'il majhul (pasif) untuk subjek jamak "diberi" adalah "أُعْطُوا" (mereka diberi).' },
+  { cat:'grammar', lvl:'hard', q:'Lengkapi kalimat pengandaian: "لَوْ ذَاكَرْتُ جَيِّدًا ___ فِي الِامْتِحَانِ" (andaikan aku belajar dengan baik, niscaya aku ___ dalam ujian).', opts:['نَجَحْتُ','لَنَجَحْتُ','سَأَنْجَحُ','أَنْجَحُ'], a:1, exp:'Setelah "لَوْ" (andaikan), jawab syarat memakai "لَـ" + fi\'il madhi: "لَنَجَحْتُ" (niscaya aku akan lulus).' },
+  { cat:'grammar', lvl:'medium', q:'Isim tafdhil (bentuk perbandingan "lebih") dari "كَبِيرٌ" (besar) adalah:', opts:['أَكْبَرُ','كَبِيرَةٌ','كِبَارٌ','مُكَبَّرٌ'], a:0, exp:'Isim tafdhil dari "كَبِيرٌ" adalah "أَكْبَرُ" (lebih besar), mengikuti pola أَفْعَلُ.' },
+  { cat:'grammar', lvl:'medium', q:'Manakah susunan idhafah (frasa kepemilikan) yang benar untuk arti "buku milik guru"?', opts:['كِتَابُ الْمُدَرِّسِ','الْكِتَابُ مُدَرِّسٌ','كِتَابٌ الْمُدَرِّسُ','الْمُدَرِّسُ كِتَابٌ'], a:0, exp:'Susunan idhafah: mudhaf ("كِتَابُ", tanpa alif-lam) diikuti mudhaf ilaih ("الْمُدَرِّسِ", majrur/kasrah).' },
+  { cat:'grammar', lvl:'medium', q:'Fi\'il "شَرِبَ" (minum) dalam bentuk mudhari\' untuk dhamir "أَنَا" (saya) menjadi:', opts:['أَشْرَبُ','يَشْرَبُ','تَشْرَبُ','نَشْرَبُ'], a:0, exp:'Untuk dhamir "أَنَا", fi\'il mudhari\' memakai awalan hamzah: "أَشْرَبُ" (saya minum).' },
 
   // ===== QIRA'AH (Reading) =====
+  // Kosakata (Mufradat) sekarang diuji dalam konteks kalimat di sini, bukan section terpisah,
+  // sesuai format TOAFL asli.
+  { cat:'reading', lvl:'easy', rtl:true, q:'ذَهَبَ الطَّالِبُ إِلَى الْمَكْتَبَةِ لِقِرَاءَةِ الْكُتُبِ الْجَدِيدَةِ.<br>Apa arti kata yang digarisbawahi "جَدِيدَةِ" pada kalimat di atas?', opts:['Lama','Baru','Rusak','Mahal'], a:1, exp:'"جَدِيدَةِ" (jadīdah) artinya baru.' },
+  { cat:'reading', lvl:'easy', rtl:true, q:'اِشْتَرَتْ سَلْمَى فُسْتَانًا جَمِيلًا مِنَ السُّوقِ.<br>Apa arti kata "جَمِيلًا" pada kalimat di atas?', opts:['Jelek','Mahal','Indah / cantik','Besar'], a:2, exp:'"جَمِيلًا" (jamīlan) artinya indah/cantik.' },
+  { cat:'reading', lvl:'medium', rtl:true, q:'الطَّرِيقُ إِلَى الْمَطَارِ بَعِيدٌ جِدًّا مِنْ هُنَا.<br>Apa arti kata "بَعِيدٌ" pada kalimat di atas?', opts:['Dekat','Jauh','Sempit','Lurus'], a:1, exp:'"بَعِيدٌ" (ba\'īd) artinya jauh.' },
+  { cat:'reading', lvl:'medium', rtl:true, q:'هَذَا الرَّجُلُ مَشْغُولٌ دَائِمًا بِعَمَلِهِ.<br>Apa arti kata "مَشْغُولٌ" pada kalimat di atas?', opts:['Santai','Sibuk','Sakit','Lapar'], a:1, exp:'"مَشْغُولٌ" (masyghūl) artinya sibuk.' },
+  { cat:'reading', lvl:'medium', rtl:true, q:'تَعِيشُ هَذِهِ الْقَرْيَةُ فِي جَوٍّ هَادِئٍ بَعِيدٍ عَنِ الضَّجِيجِ.<br>Apa arti kata "هَادِئٍ" pada kalimat di atas?', opts:['Ribut','Tenang','Panas','Gelap'], a:1, exp:'"هَادِئٍ" (hādi\') artinya tenang.' },
+  { cat:'reading', lvl:'hard', rtl:true, q:'أَصْبَحَ التَّاجِرُ غَنِيًّا بَعْدَ سَنَوَاتٍ مِنَ الْعَمَلِ الشَّاقِّ.<br>Apa arti kata "غَنِيًّا" pada kalimat di atas?', opts:['Miskin','Kaya','Terkenal','Sakit'], a:1, exp:'"غَنِيًّا" (ghaniyyan) artinya kaya.' },
+  { cat:'reading', lvl:'hard', rtl:true, q:'كَانَ الِامْتِحَانُ صَعْبًا جِدًّا حَتَّى بَكَى بَعْضُ الطُّلَّابِ.<br>Apa arti kata "صَعْبًا" pada kalimat di atas?', opts:['Mudah','Sulit','Singkat','Panjang'], a:1, exp:'"صَعْبًا" (sha\'ban) artinya sulit.' },
+  { cat:'reading', lvl:'hard', rtl:true, q:'شَرِبَ الْمَرِيضُ الدَّوَاءَ لِأَنَّهُ كَانَ ضَعِيفًا.<br>Apa arti kata "ضَعِيفًا" pada kalimat di atas?', opts:['Kuat','Lemah','Sehat','Bahagia'], a:1, exp:'"ضَعِيفًا" (dha\'īfan) artinya lemah.' },
+
+  { cat:'reading', lvl:'hard', rtl:true, passageId:'jalur-sutra', passage:'فِي الْعُصُورِ الْقَدِيمَةِ، كَانَ التُّجَّارُ يَنْتَقِلُونَ مِنْ بَلَدٍ إِلَى بَلَدٍ عَبْرَ طُرُقٍ طَوِيلَةٍ تُعْرَفُ بِطَرِيقِ الْحَرِيرِ، حَامِلِينَ مَعَهُمُ الْبَضَائِعَ وَالْأَفْكَارَ وَالْعَادَاتِ الْجَدِيدَةَ. لَمْ يَكُنْ هَذَا الطَّرِيقُ مُخَصَّصًا لِنَقْلِ الْحَرِيرِ فَقَطْ، بَلْ كَانَ أَيْضًا وَسِيلَةً لِانْتِقَالِ الْعِلْمِ وَالثَّقَافَةِ بَيْنَ الشُّعُوبِ الْمُخْتَلِفَةِ. وَبِفَضْلِ هَذَا التَّبَادُلِ، تَعَلَّمَتْ شُعُوبٌ كَثِيرَةٌ صِنَاعَاتٍ جَدِيدَةً لَمْ تَكُنْ تَعْرِفُهَا مِنْ قَبْلُ.',
+    translit:'Terjemahan: Pada zaman dahulu, para pedagang berpindah dari satu negeri ke negeri lain melalui jalur panjang yang dikenal dengan Jalur Sutra, membawa bersama mereka barang dagangan, ide-ide, dan kebiasaan baru. Jalur ini tidak dikhususkan hanya untuk mengangkut sutra, tetapi juga menjadi sarana perpindahan ilmu dan budaya antar bangsa yang berbeda. Berkat pertukaran ini, banyak bangsa mempelajari industri baru yang sebelumnya tidak mereka kenal.',
+    q:'Menurut teks, apa yang dibawa para pedagang selain barang dagangan?', opts:['Senjata dan tentara','Ide-ide dan kebiasaan baru','Hewan peliharaan','Uang logam kuno'], a:1, exp:'Teks menyebutkan mereka membawa "الْبَضَائِعَ وَالْأَفْكَارَ وَالْعَادَاتِ الْجَدِيدَةَ" — barang, ide-ide, dan kebiasaan baru.' },
+  { cat:'reading', lvl:'hard', rtl:true, passageId:'jalur-sutra', passage:'فِي الْعُصُورِ الْقَدِيمَةِ، كَانَ التُّجَّارُ يَنْتَقِلُونَ مِنْ بَلَدٍ إِلَى بَلَدٍ عَبْرَ طُرُقٍ طَوِيلَةٍ تُعْرَفُ بِطَرِيقِ الْحَرِيرِ، حَامِلِينَ مَعَهُمُ الْبَضَائِعَ وَالْأَفْكَارَ وَالْعَادَاتِ الْجَدِيدَةَ. لَمْ يَكُنْ هَذَا الطَّرِيقُ مُخَصَّصًا لِنَقْلِ الْحَرِيرِ فَقَطْ، بَلْ كَانَ أَيْضًا وَسِيلَةً لِانْتِقَالِ الْعِلْمِ وَالثَّقَافَةِ بَيْنَ الشُّعُوبِ الْمُخْتَلِفَةِ. وَبِفَضْلِ هَذَا التَّبَادُلِ، تَعَلَّمَتْ شُعُوبٌ كَثِيرَةٌ صِنَاعَاتٍ جَدِيدَةً لَمْ تَكُنْ تَعْرِفُهَا مِنْ قَبْلُ.',
+    translit:'Terjemahan: Pada zaman dahulu, para pedagang berpindah dari satu negeri ke negeri lain melalui jalur panjang yang dikenal dengan Jalur Sutra, membawa bersama mereka barang dagangan, ide-ide, dan kebiasaan baru. Jalur ini tidak dikhususkan hanya untuk mengangkut sutra, tetapi juga menjadi sarana perpindahan ilmu dan budaya antar bangsa yang berbeda. Berkat pertukaran ini, banyak bangsa mempelajari industri baru yang sebelumnya tidak mereka kenal.',
+    q:'Apa fungsi utama Jalur Sutra menurut teks?', opts:['Hanya untuk mengangkut sutra','Sarana pertukaran barang, ilmu, dan budaya','Jalur militer semata','Tempat tinggal para pedagang'], a:1, exp:'Teks menyebutkan jalur ini juga menjadi "وَسِيلَةً لِانْتِقَالِ الْعِلْمِ وَالثَّقَافَةِ" — sarana perpindahan ilmu dan budaya.' },
+  { cat:'reading', lvl:'hard', rtl:true, passageId:'jalur-sutra', passage:'فِي الْعُصُورِ الْقَدِيمَةِ، كَانَ التُّجَّارُ يَنْتَقِلُونَ مِنْ بَلَدٍ إِلَى بَلَدٍ عَبْرَ طُرُقٍ طَوِيلَةٍ تُعْرَفُ بِطَرِيقِ الْحَرِيرِ، حَامِلِينَ مَعَهُمُ الْبَضَائِعَ وَالْأَفْكَارَ وَالْعَادَاتِ الْجَدِيدَةَ. لَمْ يَكُنْ هَذَا الطَّرِيقُ مُخَصَّصًا لِنَقْلِ الْحَرِيرِ فَقَطْ، بَلْ كَانَ أَيْضًا وَسِيلَةً لِانْتِقَالِ الْعِلْمِ وَالثَّقَافَةِ بَيْنَ الشُّعُوبِ الْمُخْتَلِفَةِ. وَبِفَضْلِ هَذَا التَّبَادُلِ، تَعَلَّمَتْ شُعُوبٌ كَثِيرَةٌ صِنَاعَاتٍ جَدِيدَةً لَمْ تَكُنْ تَعْرِفُهَا مِنْ قَبْلُ.',
+    translit:'Terjemahan: Pada zaman dahulu, para pedagang berpindah dari satu negeri ke negeri lain melalui jalur panjang yang dikenal dengan Jalur Sutra, membawa bersama mereka barang dagangan, ide-ide, dan kebiasaan baru. Jalur ini tidak dikhususkan hanya untuk mengangkut sutra, tetapi juga menjadi sarana perpindahan ilmu dan budaya antar bangsa yang berbeda. Berkat pertukaran ini, banyak bangsa mempelajari industri baru yang sebelumnya tidak mereka kenal.',
+    q:'Apa yang bisa disimpulkan (inferensi) dari kalimat terakhir teks tersebut?', opts:['Pertukaran budaya tidak membawa manfaat apa pun','Bangsa-bangsa berkembang berkat pertukaran ilmu dan industri baru','Semua bangsa menolak budaya asing','Jalur Sutra hanya digunakan satu kali'], a:1, exp:'Kalimat terakhir menyiratkan banyak bangsa berkembang karena mempelajari industri baru lewat pertukaran ini — ini soal inferensi, bukan detail langsung.' },
+
   { cat:'reading', lvl:'easy', rtl:true, passage:'اِسْمِي أَحْمَدُ. أَنَا طَالِبٌ فِي الْجَامِعَةِ. أَذْهَبُ إِلَى الْجَامِعَةِ كُلَّ يَوْمٍ صَبَاحًا. أُحِبُّ قِرَاءَةَ الْكُتُبِ فِي الْمَكْتَبَةِ.',
     translit:'Terjemahan: Namaku Ahmad. Aku mahasiswa di universitas. Aku pergi ke universitas setiap hari pagi. Aku suka membaca buku di perpustakaan.',
     q:'Apa status Ahmad menurut teks?', opts:['Guru','Mahasiswa','Dokter','Petani'], a:1, exp:'Teks menyebutkan "أَنَا طَالِبٌ فِي الْجَامِعَةِ" — Aku mahasiswa di universitas.' },
@@ -173,12 +263,40 @@ const TOAFL_QUESTIONS = [
     q:'Mengapa perpustakaan tutup menurut audio?', opts:['Renovasi','Libur resmi','Kehabisan buku','Kebakaran'], a:1, exp:'Audio menyebutkan "بِسَبَبِ الْعُطْلَةِ الرَّسْمِيَّةِ" — karena hari libur resmi.' },
 ];
 
+/* ---------------- TOEFL iBT: Speaking & Writing practice prompts -----------------
+   Tidak ada penilaian AI otomatis di website statis seperti ini, jadi bagian ini
+   dibuat sebagai LATIHAN MANDIRI: ada prompt, waktu persiapan/menulis, kotak teks
+   untuk mencatat/menulis, dan checklist evaluasi diri di akhir — bukan soal pilihan
+   ganda yang dinilai benar/salah. */
+
+const TOEFL_IBT_SPEAKING = [
+  { cat:'speaking', lvl:'hard', prompt:'Some people prefer to study alone, while others prefer to study in groups. Which do you prefer and why? Give specific reasons and details in your response.', prepSeconds:15, respSeconds:45,
+    checklist:['Menjawab pertanyaan secara langsung di kalimat pertama','Memberi minimal 2 alasan konkret','Menggunakan contoh pribadi atau spesifik','Berbicara/menulis dengan lancar tanpa jeda panjang','Kalimat penutup yang merangkum pendapat'] },
+  { cat:'speaking', lvl:'hard', prompt:'Describe a teacher who has had a positive influence on your life. Explain what made this teacher memorable.', prepSeconds:15, respSeconds:45,
+    checklist:['Menyebutkan siapa orangnya dengan jelas','Memberi contoh spesifik, bukan pernyataan umum','Menjelaskan dampak/pengaruhnya secara jelas','Struktur: pembuka - isi - penutup','Kosakata bervariasi, tidak mengulang kata yang sama'] },
+  { cat:'speaking', lvl:'hard', prompt:'The university is considering whether to extend library hours during exam periods. State your opinion and explain your reasoning.', prepSeconds:20, respSeconds:60,
+    checklist:['Menyatakan posisi (setuju/tidak) dengan jelas di awal','Memberi minimal 2 alasan yang saling berkaitan','Mengantisipasi argumen sebaliknya (opsional tapi bagus)','Kalimat penutup yang menegaskan posisi','Durasi bicara/tulisan mengisi hampir seluruh waktu yang ada'] },
+  { cat:'speaking', lvl:'hard', prompt:'Summarize how coral bleaching occurs and why rising ocean temperatures are the main cause, using points and examples you know.', prepSeconds:20, respSeconds:60,
+    checklist:['Menjelaskan proses bleaching secara berurutan','Menyebutkan penyebab utama (suhu laut meningkat)','Menggunakan istilah yang tepat (algae, coral, dsb.)','Penjelasan runtut dari sebab ke akibat','Tidak mengulang informasi yang sama dua kali'] },
+];
+
+const TOEFL_IBT_WRITING = [
+  { cat:'writing', lvl:'hard', mode:'independent', prompt:'Do you agree or disagree with the following statement? "Technology has made learning easier than it was in the past." Use specific reasons and examples to support your answer.', minutes:20, minWords:250,
+    checklist:['Ada thesis statement yang jelas di paragraf pembuka','Setiap paragraf isi punya satu ide utama (topic sentence)','Ada contoh atau bukti konkret untuk tiap argumen','Ada paragraf penutup yang merangkum pendapat','Jumlah kata mendekati atau melebihi target minimum','Sudah dicek ulang untuk typo dan tata bahasa dasar'] },
+  { cat:'writing', lvl:'hard', mode:'independent', prompt:'Some people believe that success comes mainly from hard work, while others believe it comes mainly from opportunity. Which viewpoint do you support? Explain with reasons and examples.', minutes:20, minWords:250,
+    checklist:['Ada thesis statement yang jelas di paragraf pembuka','Setiap paragraf isi punya satu ide utama (topic sentence)','Ada contoh atau bukti konkret untuk tiap argumen','Ada paragraf penutup yang merangkum pendapat','Jumlah kata mendekati atau melebihi target minimum','Sudah dicek ulang untuk typo dan tata bahasa dasar'] },
+  { cat:'writing', lvl:'hard', mode:'independent', prompt:'Do you agree or disagree with the following statement? "Living in a big city is better than living in a small town." Use specific reasons and examples to support your position.', minutes:20, minWords:250,
+    checklist:['Ada thesis statement yang jelas di paragraf pembuka','Setiap paragraf isi punya satu ide utama (topic sentence)','Ada contoh atau bukti konkret untuk tiap argumen','Ada paragraf penutup yang merangkum pendapat','Jumlah kata mendekati atau melebihi target minimum','Sudah dicek ulang untuk typo dan tata bahasa dasar'] },
+];
+
 const CATEGORY_LABEL = {
   grammar: 'Struktur & Tata Bahasa',
   error: 'Error Identification (Cari Kesalahan)',
   vocab: 'Kosakata',
   reading: 'Pemahaman Bacaan',
   listening: 'Menyimak',
+  speaking: 'Speaking (Latihan Mandiri)',
+  writing: 'Writing (Latihan Mandiri)',
 };
 
 const DIFFICULTY = {
@@ -219,6 +337,46 @@ const VOCAB_DECK = {
     {w:'thorough', m:'menyeluruh, teliti'},
     {w:'redundant', m:'berlebihan, tidak perlu'},
     {w:'compelling', m:'meyakinkan, menarik perhatian kuat'},
+    {w:'arbitrary', m:'sewenang-wenang, tidak berdasar aturan yang jelas'},
+    {w:'coherent', m:'runtut dan masuk akal secara logis'},
+    {w:'controversial', m:'menimbulkan perdebatan/kontroversial'},
+    {w:'deteriorate', m:'memburuk, menurun kualitasnya'},
+    {w:'diverse', m:'beragam'},
+    {w:'elaborate', m:'rinci dan terperinci; atau menguraikan sesuatu'},
+    {w:'eloquent', m:'fasih berbicara, pandai bertutur kata'},
+    {w:'enhance', m:'meningkatkan, memperkuat'},
+    {w:'explicit', m:'dinyatakan secara jelas dan tegas'},
+    {w:'feasible', m:'dapat dilaksanakan, memungkinkan'},
+    {w:'formidable', m:'tangguh dan mengesankan'},
+    {w:'hypothesis', m:'hipotesis, dugaan sementara'},
+    {w:'impartial', m:'tidak memihak, netral'},
+    {w:'inherent', m:'melekat secara alami, bawaan'},
+    {w:'innovative', m:'inovatif, penuh terobosan baru'},
+    {w:'integral', m:'penting dan tak terpisahkan dari sesuatu'},
+    {w:'intricate', m:'rumit, penuh detail'},
+    {w:'legitimate', m:'sah, resmi'},
+    {w:'mitigate', m:'meredakan, mengurangi dampak buruk'},
+    {w:'notable', m:'patut diperhatikan, terkenal'},
+    {w:'objective', m:'objektif, tidak bias'},
+    {w:'obsolete', m:'usang, tidak terpakai lagi'},
+    {w:'optimal', m:'paling baik atau ideal'},
+    {w:'peculiar', m:'aneh, khas atau khusus'},
+    {w:'perpetual', m:'abadi, berlangsung terus-menerus'},
+    {w:'precede', m:'mendahului, terjadi lebih dulu'},
+    {w:'prevalent', m:'umum terjadi, lazim'},
+    {w:'prominent', m:'menonjol, terkemuka'},
+    {w:'rigorous', m:'ketat dan teliti'},
+    {w:'sequential', m:'berurutan'},
+    {w:'significant', m:'signifikan, penting'},
+    {w:'sophisticated', m:'canggih, kompleks'},
+    {w:'subsequent', m:'berikutnya, terjadi setelahnya'},
+    {w:'substantial', m:'besar atau banyak secara signifikan'},
+    {w:'sufficient', m:'cukup, memadai'},
+    {w:'tentative', m:'bersifat sementara, belum pasti'},
+    {w:'trivial', m:'sepele, tidak penting'},
+    {w:'unprecedented', m:'belum pernah terjadi sebelumnya'},
+    {w:'viable', m:'dapat berjalan/bertahan, layak dilakukan'},
+    {w:'vivid', m:'hidup dan jelas tergambar (deskripsi)'},
   ],
   toafl: [
     {w:'كِتَابٌ', m:'buku'},
@@ -241,6 +399,46 @@ const VOCAB_DECK = {
     {w:'فَقِيرٌ', m:'miskin'},
     {w:'مَشْغُولٌ', m:'sibuk'},
     {w:'هَادِئٌ', m:'tenang'},
+    {w:'بَيْتٌ', m:'rumah'},
+    {w:'جَامِعَةٌ', m:'universitas'},
+    {w:'مُسْتَشْفَى', m:'rumah sakit'},
+    {w:'مَسْجِدٌ', m:'masjid'},
+    {w:'سُوقٌ', m:'pasar'},
+    {w:'مَطَارٌ', m:'bandara'},
+    {w:'مَكْتَبَةٌ', m:'perpustakaan'},
+    {w:'مَطْعَمٌ', m:'restoran'},
+    {w:'حَدِيقَةٌ', m:'taman'},
+    {w:'شَارِعٌ', m:'jalan'},
+    {w:'سَيَّارَةٌ', m:'mobil'},
+    {w:'طَائِرَةٌ', m:'pesawat'},
+    {w:'قِطَارٌ', m:'kereta'},
+    {w:'مُدَرِّسٌ', m:'guru (laki-laki)'},
+    {w:'طَالِبٌ', m:'mahasiswa / murid (laki-laki)'},
+    {w:'عَامِلٌ', m:'pekerja'},
+    {w:'مُهَنْدِسٌ', m:'insinyur'},
+    {w:'مُوَظَّفٌ', m:'pegawai'},
+    {w:'فَلَّاحٌ', m:'petani'},
+    {w:'تَاجِرٌ', m:'pedagang'},
+    {w:'قَلَمٌ', m:'pena'},
+    {w:'وَرَقَةٌ', m:'kertas'},
+    {w:'حَقِيبَةٌ', m:'tas'},
+    {w:'سَاعَةٌ', m:'jam'},
+    {w:'مِفْتَاحٌ', m:'kunci'},
+    {w:'بَابٌ', m:'pintu'},
+    {w:'نَافِذَةٌ', m:'jendela'},
+    {w:'طَاوِلَةٌ', m:'meja'},
+    {w:'كُرْسِيٌّ', m:'kursi'},
+    {w:'مَاءٌ', m:'air'},
+    {w:'طَعَامٌ', m:'makanan'},
+    {w:'خُبْزٌ', m:'roti'},
+    {w:'حَارٌّ', m:'panas'},
+    {w:'بَارِدٌ', m:'dingin'},
+    {w:'طَوِيلٌ', m:'panjang / tinggi'},
+    {w:'قَصِيرٌ', m:'pendek'},
+    {w:'ثَقِيلٌ', m:'berat'},
+    {w:'خَفِيفٌ', m:'ringan'},
+    {w:'مُبَكِّرٌ', m:'awal / pagi-pagi'},
+    {w:'مُتَأَخِّرٌ', m:'terlambat'},
   ],
 };
 
@@ -256,6 +454,13 @@ const NOTES = {
     { title:'Parallel Structure', body:'Unsur yang disejajarkan dalam daftar atau perbandingan harus memiliki bentuk gramatikal yang sama.', ex:'Benar: She likes reading, writing, and painting. (bukan "to write")' },
     { title:'Countable vs Uncountable Nouns', body:'Kata seperti "information", "advice", "furniture" bersifat uncountable — tidak dijamakkan dan memakai kata kerja tunggal.', ex:'The information was helpful. (bukan "were")' },
     { title:'Comparatives & Superlatives', body:'Gunakan "-er/-est" untuk kata sifat pendek, "more/most" untuk kata sifat panjang. Jangan gabungkan keduanya.', ex:'Benar: easier. Salah: more easier.' },
+    { title:'Passive Voice', body:'Dipakai ketika fokus pada objek/tindakan, bukan pelakunya. Bentuk: to be + kata kerja bentuk ketiga (V3).', ex:'The report was submitted yesterday.' },
+    { title:'Relative Clauses', body:'"who/whom/which/that/whose" menghubungkan klausa untuk menjelaskan kata benda. "Who" sebagai subjek, "whom" sebagai objek.', ex:'The scientist who discovered this was awarded a prize.' },
+    { title:'Modal Verbs untuk Tingkat Keyakinan', body:'"must" untuk yakin sekali, "might/may" untuk kemungkinan, "can\'t" untuk yakin bahwa sesuatu tidak mungkin.', ex:'She must be tired after the long flight.' },
+    { title:'Articles (a/an/the)', body:'"a/an" untuk benda yang belum tentu/baru pertama disebut, "the" untuk benda yang sudah spesifik/diketahui bersama.', ex:'I saw a dog. The dog was barking.' },
+    { title:'Reported Speech', body:'Saat kalimat langsung diubah menjadi tidak langsung, tense pada umumnya mundur satu tingkat ke bentuk lampau.', ex:'"I am tired," she said. → She said she was tired.' },
+    { title:'Preposition of Time & Place', body:'"in" untuk bulan/tahun/tempat luas, "on" untuk hari/tanggal, "at" untuk jam/titik spesifik.', ex:'at 9 a.m., on Monday, in July.' },
+    { title:'Causative Verbs', body:'"have/get/make" + objek + V3 (atau to-V) dipakai untuk menyatakan menyuruh orang lain melakukan sesuatu.', ex:'She had her car repaired.' },
   ],
   toafl: [
     { title:'Mubtada & Khabar', body:'Kalimat ismiyyah (nominal) terdiri dari mubtada (subjek, biasanya makrifat) dan khabar (predikat).', ex:'الْكِتَابُ جَدِيدٌ (Buku itu baru)', rtl:true },
@@ -266,6 +471,13 @@ const NOTES = {
     { title:'Fi\'il Madhi, Mudhari\', Amr', body:'Madhi = bentuk lampau, Mudhari\' = bentuk sedang/akan, Amr = bentuk perintah.', ex:'كَتَبَ (menulis-lampau) — يَكْتُبُ (sedang menulis) — اُكْتُبْ (tulislah!)', rtl:true },
     { title:'Huruf Jar', body:'Kata depan seperti فِي (di dalam), عَلَى (di atas), إِلَى (ke), مِنْ (dari) selalu diikuti isim majrur (berharakat kasrah).', ex:'ذَهَبَ إِلَى الْمَدْرَسَةِ (pergi ke sekolah)', rtl:true },
     { title:'Na\'at & Man\'ut', body:'Kata sifat (na\'at) harus sesuai dengan kata yang disifati (man\'ut) dalam hal jenis, jumlah, dan status makrifat/nakirah.', ex:'طَالِبٌ مُجْتَهِدٌ (mahasiswa yang rajin)', rtl:true },
+    { title:'Kaana wa Akhwatuha', body:'كَانَ dan saudara-saudaranya mengubah khabar mubtada menjadi manshub (berharakat fathah).', ex:'كَانَ الطَّقْسُ بَارِدًا (cuacanya dingin)', rtl:true },
+    { title:'Inna wa Akhwatuha', body:'إِنَّ dan saudaranya mengubah mubtada menjadi manshub (disebut isim inna), sedangkan khabar tetap marfu\'.', ex:'إِنَّ الْعِلْمَ نُورٌ (sesungguhnya ilmu adalah cahaya)', rtl:true },
+    { title:'Fi\'il Mudhari\' Manshub', body:'Setelah huruf nashab (أَنْ، لَنْ، كَيْ), fi\'il mudhari\' menjadi manshub (berharakat fathah).', ex:'لَنْ أَذْهَبَ (aku tidak akan pergi)', rtl:true },
+    { title:'Fi\'il Mudhari\' Majzum', body:'Setelah huruf jazm (لَمْ، لَا النَّاهِيَة), fi\'il mudhari\' menjadi majzum (berharakat sukun).', ex:'لَمْ يَذْهَبْ (dia tidak pergi — untuk masa lampau)', rtl:true },
+    { title:'Dhamir Muttasil pada Fi\'il', body:'Dhamir yang melekat di akhir fi\'il menunjukkan objek dari perbuatan tersebut.', ex:'قَرَأْتُهُ (aku membacanya) — هُ menunjukkan objek "-nya"', rtl:true },
+    { title:'Kalimat Istifham (Tanya)', body:'Memakai huruf/kata tanya seperti هَلْ، أَ، مَا، مَنْ، أَيْنَ، كَيْفَ untuk membentuk kalimat tanya.', ex:'هَلْ أَنْتَ طَالِبٌ؟ (apakah kamu mahasiswa?)', rtl:true },
+    { title:'Adawat Syarat (Kata Pengandaian)', body:'إِنْ dan لَوْ dipakai untuk kalimat pengandaian, diikuti fi\'il madhi atau fi\'il mudhari\' majzum.', ex:'إِنْ تَجْتَهِدْ تَنْجَحْ (jika kamu bersungguh-sungguh, kamu akan berhasil)', rtl:true },
   ],
 };
 
@@ -417,9 +629,13 @@ function startGame(){
   state.testType = selectedGate;
   state.difficulty = selectedDiff;
   const diff = DIFFICULTY[selectedDiff];
-  const pool = selectedGate === 'toefl' ? TOEFL_QUESTIONS : TOAFL_QUESTIONS;
 
-  state.questions = pickQuestionsForDifficulty(pool, selectedDiff, diff.count);
+  if(selectedGate === 'toefl_ibt'){
+    state.questions = buildIbtQuestions();
+  } else {
+    const pool = selectedGate === 'toefl' ? TOEFL_QUESTIONS : TOAFL_QUESTIONS;
+    state.questions = pickQuestionsForDifficulty(pool, selectedDiff, diff.count);
+  }
   state.idx = 0;
   state.score = 0;
   state.lives = diff.lives;
@@ -428,10 +644,31 @@ function startGame(){
   state.correctCount = 0;
   state.wrongList = [];
   state.categoryStats = {};
+  state.openTasksDone = 0;
 
-  $('#gameGateLabel').textContent = selectedGate === 'toefl' ? 'GATE A · TOEFL' : 'GATE B · TOAFL';
+  const gateLabels = { toefl:'GATE A · TOEFL', toafl:'GATE B · TOAFL', toefl_ibt:'GATE C · TOEFL iBT' };
+  $('#gameGateLabel').textContent = gateLabels[selectedGate] || '';
   showScreen('screen-game');
   renderQuestion();
+}
+
+/* Build a mixed-skill TOEFL iBT practice session: 2 full long reading passages,
+   2 full long listening clips, 1 speaking task, 1 writing task. */
+function buildIbtQuestions(){
+  const longReading = TOEFL_QUESTIONS.filter(q=>q.cat==='reading' && q.passageId);
+  const readingIds = [...new Set(longReading.map(q=>q.passageId))];
+  const chosenReadingIds = shuffle(readingIds).slice(0,2);
+  const readingQs = chosenReadingIds.flatMap(id=>longReading.filter(q=>q.passageId===id));
+
+  const longListening = TOEFL_QUESTIONS.filter(q=>q.cat==='listening' && q.passageId);
+  const listenIds = [...new Set(longListening.map(q=>q.passageId))];
+  const chosenListenIds = shuffle(listenIds).slice(0,2);
+  const listenQs = chosenListenIds.flatMap(id=>longListening.filter(q=>q.passageId===id));
+
+  const speaking = shuffle(TOEFL_IBT_SPEAKING).slice(0,1);
+  const writing = shuffle(TOEFL_IBT_WRITING).slice(0,1);
+
+  return [...readingQs, ...listenQs, ...speaking, ...writing];
 }
 
 function renderQuestion(){
@@ -449,6 +686,23 @@ function renderQuestion(){
   $('#planeIcon').style.left = progressPct + '%';
 
   $('#qTag').textContent = CATEGORY_LABEL[q.cat] || 'Soal';
+
+  if(q.cat === 'speaking' || q.cat === 'writing'){
+    $('#qPassage').style.display = 'none';
+    $('#qErrorSentence').style.display = 'none';
+    $('#listenBtn').style.display = 'none';
+    $('#transcriptToggle').style.display = 'none';
+    $('#transcriptBox').classList.remove('show');
+    $('#qText').style.display = 'none';
+    $('#optsWrap').style.display = 'none';
+    $('#feedback').className = 'feedback';
+    $('#feedback').innerHTML = '';
+    if(q.cat === 'speaking') renderSpeakingTask(q); else renderWritingTask(q);
+    return;
+  }
+  $('#qText').style.display = 'block';
+  $('#optsWrap').style.display = 'grid';
+  $('#openTask').style.display = 'none';
 
   const passageBox = $('#qPassage');
   if(q.passage){
@@ -494,7 +748,7 @@ function renderQuestion(){
   }
 
   const qTextEl = $('#qText');
-  qTextEl.textContent = q.q;
+  qTextEl.innerHTML = q.q;
   qTextEl.classList.toggle('rtl', !!(q.rtl && !q.passage && q.cat!=='error'));
 
   const optsWrap = $('#optsWrap');
@@ -515,6 +769,79 @@ function renderQuestion(){
   startTimer(diff.time);
 }
 
+/* ---------------- Open-ended Speaking / Writing tasks (ungraded practice) ---------------- */
+
+function renderSpeakingTask(q){
+  const box = $('#openTask');
+  box.style.display = 'block';
+  $('#openPrompt').textContent = q.prompt;
+  $('#openTextarea').value = '';
+  $('#openTextarea').placeholder = 'Catat poin-poin yang ingin kamu sampaikan (opsional)...';
+  $('#openWordCount').textContent = '';
+  $('#openChecklist').style.display = 'none';
+  $('#openChecklist').innerHTML = '';
+  $('#nextBtn').style.display = 'none';
+
+  const actionBtn = $('#openActionBtn');
+  actionBtn.style.display = 'inline-block';
+  actionBtn.textContent = `Mulai Persiapan (${q.prepSeconds} detik)`;
+  $('#openTimerLabel').textContent = 'Bersiap membaca soal. Klik tombol untuk mulai timer persiapan.';
+
+  actionBtn.onclick = ()=>{
+    actionBtn.style.display = 'none';
+    $('#openTimerLabel').textContent = `Waktu persiapan — susun poin-poin jawabanmu.`;
+    startTimer(q.prepSeconds, ()=>{
+      $('#openTimerLabel').textContent = `Waktu menjawab — bicarakan/tuliskan jawabanmu sekarang.`;
+      startTimer(q.respSeconds, ()=>finishOpenTask(q));
+    });
+  };
+}
+
+function renderWritingTask(q){
+  const box = $('#openTask');
+  box.style.display = 'block';
+  $('#openPrompt').textContent = q.prompt;
+  $('#openTextarea').value = '';
+  $('#openTextarea').placeholder = 'Tulis esaimu di sini...';
+  $('#openChecklist').style.display = 'none';
+  $('#openChecklist').innerHTML = '';
+  $('#nextBtn').style.display = 'none';
+
+  const updateCount = ()=>{
+    const words = $('#openTextarea').value.trim().split(/\s+/).filter(Boolean).length;
+    $('#openWordCount').textContent = `${words} kata (target minimal ${q.minWords} kata)`;
+  };
+  $('#openTextarea').oninput = updateCount;
+  updateCount();
+
+  const actionBtn = $('#openActionBtn');
+  actionBtn.style.display = 'inline-block';
+  actionBtn.textContent = `Mulai Menulis (${q.minutes} menit)`;
+  $('#openTimerLabel').textContent = 'Baca dulu soalnya, lalu klik untuk mulai menghitung waktu.';
+
+  actionBtn.onclick = ()=>{
+    actionBtn.style.display = 'none';
+    $('#openTimerLabel').textContent = 'Waktu menulis berjalan...';
+    startTimer(q.minutes*60, ()=>finishOpenTask(q));
+  };
+}
+
+function finishOpenTask(q){
+  state.openTasksDone = (state.openTasksDone||0) + 1;
+  $('#openTimerLabel').textContent = 'Waktu selesai. Periksa hasilmu dengan checklist berikut:';
+  const cl = $('#openChecklist');
+  cl.style.display = 'block';
+  cl.innerHTML = (q.checklist||[]).map(item=>`
+    <label class="checklist-item">
+      <input type="checkbox">
+      <span>${item}</span>
+    </label>
+  `).join('');
+  $('#nextBtn').style.display = 'inline-block';
+  $('#nextBtn').textContent = (state.idx===state.questions.length-1) ? 'Lihat Hasil' : 'Lanjut ✈️';
+  state.answered = true;
+}
+
 function speakText(text, lang){
   try{
     window.speechSynthesis.cancel();
@@ -525,7 +852,7 @@ function speakText(text, lang){
   }catch(e){ /* TTS unavailable in this browser */ }
 }
 
-function startTimer(seconds){
+function startTimer(seconds, onComplete){
   clearInterval(state.timerId);
   state.timeLeft = seconds;
   const fill = $('#timerFill');
@@ -541,7 +868,8 @@ function startTimer(seconds){
     if(state.timeLeft <= Math.ceil(seconds*0.3)) fill.classList.add('low');
     if(state.timeLeft <= 0){
       clearInterval(state.timerId);
-      if(!state.answered) selectAnswer(-1, null);
+      if(onComplete) onComplete();
+      else if(!state.answered) selectAnswer(-1, null);
     }
   }, 1000);
 }
@@ -615,11 +943,13 @@ function finishGame(){
   sfx.finish();
   showScreen('screen-result');
 
-  const total = state.questions.length;
+  const gradedQuestions = state.questions.filter(q=>q.cat!=='speaking' && q.cat!=='writing');
+  const total = gradedQuestions.length;
   const pct = total ? Math.round((state.correctCount/total)*100) : 0;
   const grade = GRADES.find(g=>pct>=g.min);
 
-  $('#resultGate').textContent = state.testType==='toefl' ? 'GATE A · TOEFL' : 'GATE B · TOAFL';
+  const gateLabels = { toefl:'GATE A · TOEFL', toafl:'GATE B · TOAFL', toefl_ibt:'GATE C · TOEFL iBT' };
+  $('#resultGate').textContent = gateLabels[state.testType] || '';
   $('#resultName').textContent = state.playerName ? `Selamat, ${state.playerName}!` : 'Perjalanan selesai!';
 
   const stamp = $('#stamp');
@@ -629,7 +959,8 @@ function finishGame(){
   stamp.classList.add('stamped');
 
   animateScoreDigits(state.score);
-  $('#scoreLabelText').textContent = `${pct}% jawaban benar · ${total} soal`;
+  const openNote = state.openTasksDone ? ` · ${state.openTasksDone} tugas Speaking/Writing diselesaikan (tidak dinilai otomatis)` : '';
+  $('#scoreLabelText').textContent = `${pct}% jawaban benar · ${total} soal pilihan ganda${openNote}`;
 
   $('#statCorrect').textContent = `${state.correctCount}/${total}`;
   $('#statStreak').textContent = state.bestStreak;
@@ -1015,5 +1346,25 @@ $('#clearStatsBtn').addEventListener('click', ()=>{
 });
 
 /* ---------------- init ---------------- */
+/* ---------------- Theme toggle (dark / light) ---------------- */
+
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  $('#themeIcon').textContent = theme === 'light' ? '☀️' : '🌙';
+  localStorage.setItem('theme', theme);
+}
+
+function initTheme(){
+  const saved = localStorage.getItem('theme');
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  applyTheme(saved || (prefersLight ? 'light' : 'dark'));
+}
+
+$('#themeToggle').addEventListener('click', ()=>{
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'light' ? 'dark' : 'light');
+});
+
+initTheme();
 updateClock();
 refreshBestStrip();
